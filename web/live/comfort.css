@@ -1,0 +1,139 @@
+/* ---- "ים שקט": eye-comfort layer for long screen sessions (Orel 2026-11-20) ----
+   Same brand (deep sea + teal #5FCEBF), calmer surface: the working sheet becomes a solid, slightly cool off-white
+   instead of glass over a moving background, text is deep teal-gray instead of near-black, body text is larger,
+   the background no longer drifts, and hover "jumps" are gone. Loaded LAST, so it only re-tunes what came before:
+   tokens first, then a few shell surfaces. No markup, no JS, no feature changes. Remove this file = old look. */
+:root{
+  --ink:#16303a;            /* body text: 13.4:1 on --card, 12.2:1 on --c-sheet (was #0a2430 on translucent) */
+  --ink-2:#3d5862;          /* labels: 7.4:1 on card, 6.7:1 on sheet */
+  --ink-3:#556d76;          /* meta: 5.3:1 on card, 4.8:1 on sheet (was #6f8a92 = 3.6:1, failed) */
+  --card:#fafcfc; --card-strong:#fdfefe; --card-line:#dde7ea;
+  --btn:#123c49; --btn-ink:#f2fbfb;      /* primary/dark buttons: deep sea instead of near-black */
+  --good:#137a59; --warn:#9a6208; --bad:#b03a35;   /* status text >=4.5:1 on light surfaces */
+  --brand-ink:#0b5a51;
+  --shadow:0 1px 2px rgba(10,40,52,.06),0 6px 18px -10px rgba(10,40,52,.22);
+  --c-sheet:#ecf2f3; --c-subtle:#e3ecee; --c-hover:#eef6f6; --c-line:#d5e1e4;
+}
+body{font-size:15px;line-height:1.6;color:var(--ink);word-spacing:.02em}
+
+/* background: still the brand sea, but static and quieter (no drifting blobs in peripheral vision) */
+.sea{background:linear-gradient(165deg,#0c3a4a 0%,#082d3a 50%,#061f29 100%)}
+.blob{animation:none!important;opacity:.16!important;filter:blur(90px)}
+
+/* side menu + top bar: solid deep sea, readable menu text */
+.side{background:linear-gradient(180deg,#0f4352,#0a3140);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:rgba(255,255,255,.1)}
+.nav a{color:#e4f1f2;font-size:14.5px;line-height:1.45;transition:background .15s}
+.nav a:hover{background:rgba(255,255,255,.07)}
+.nav a.on{background:rgba(95,206,191,.17);color:#ffffff;box-shadow:inset -3px 0 0 var(--brand)}
+[dir=ltr] .nav a.on{box-shadow:inset 3px 0 0 var(--brand)}
+.nav a.on svg{color:var(--brand)}
+.nav-label,.brand small,.me small{color:rgba(228,241,242,.72)}
+.search,.ibtn:not(.ai){background:rgba(6,32,42,.55);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:rgba(255,255,255,.14)}
+
+/* the working sheet: one calm solid surface (stable contrast, no blur behind text) */
+.sheet{background:var(--c-sheet);border-color:rgba(255,255,255,.5);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 24px 60px -30px rgba(0,0,0,.55)}
+.head h1{color:var(--ink);letter-spacing:0}
+.head p{color:var(--ink-2)}
+.card{backdrop-filter:none;-webkit-backdrop-filter:none}
+.card h3{font-size:16.5px}
+.card .sub{color:var(--ink-2);font-size:13.5px}
+.drawer{background:#f4f8f9}
+
+/* motion: nothing moves under the cursor; short calm transitions */
+.btn:hover,.kpi:hover,#view .card.kpi:hover{transform:none}
+.btn.dark{box-shadow:0 4px 12px -6px rgba(6,32,42,.5)}
+.btn.dark:hover{background:#174a59}
+.btn.primary{background:var(--btn);color:var(--btn-ink)}   /* used by several screens but never styled: the chosen/main button now reads as chosen */
+.btn.glass{background:#fff;border-color:var(--c-line);color:var(--ink)}
+.btn.glass:hover{background:var(--c-hover)}
+
+/* tabs/filters: light rail with one dark selected pill (was a black band) */
+.pills{background:var(--c-subtle);box-shadow:inset 0 0 0 1px var(--c-line)}
+.pills button{color:var(--ink-2)}
+.pills button:hover{background:rgba(255,255,255,.7)}
+.pills button.on{background:var(--btn);color:var(--btn-ink)}
+.pills button em{background:rgba(18,60,73,.1);color:inherit}
+.pills button.on em{background:rgba(255,255,255,.2)}
+.seg{background:var(--c-subtle)}
+.seg button{color:var(--ink-2)}
+.head .seg{background:var(--c-subtle)}.head .seg button{color:var(--ink-2)}.head .seg button.on{color:var(--btn-ink)}
+
+/* tables: roomier rows, readable headers, one soft hover tint, no hard borders */
+.tbl-wrap{background:var(--card);border-color:var(--card-line)}
+th{font-size:13px;font-weight:600;color:var(--ink-2);background:#f3f7f8;border-bottom:1px solid var(--c-line)}
+td{padding-block:13px;font-size:14px;border-bottom:1px solid #e8eff1}
+tbody tr:hover td{background:var(--c-hover)}
+input[type=checkbox],input[type=radio]{accent-color:var(--brand-deep)}
+/* native controls on light surfaces render light (the app root is color-scheme:dark, which painted black checkboxes) */
+.sheet,.drawer,.modal,.notif-pop{color-scheme:light}
+
+/* small print never below 12.5px */
+.chip{font-size:12.5px}
+.kpi .hint,.nav a .count{font-size:12px}
+
+/* calm focus ring */
+:focus-visible{outline:2px solid #2aa7a0;outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* plain links (no class styling) in the deep-sea tone instead of browser blue */
+a{color:#11688a}
+
+/* ================= personal display choices (display.js: header button "תצוגה") ================= */
+.ui-btn svg{width:18px;height:18px}
+.ui-pop{position:fixed;top:calc(78px + var(--sat,0px));left:24px;z-index:61;width:min(340px,calc(100vw - 24px));background:var(--card-strong);color:var(--ink);border:1px solid var(--card-line);border-radius:20px;box-shadow:0 24px 60px -20px rgba(0,20,30,.45);padding:14px 14px 10px;color-scheme:light}
+.ui-pop[hidden]{display:none!important}
+.uip-h{display:flex;justify-content:space-between;align-items:center;padding:0 4px 8px}.uip-h b{font-family:var(--f-display);font-size:16px}
+.uip-x{border:0;background:var(--c-subtle);color:var(--ink);width:30px;height:30px;border-radius:50%;font-size:18px;line-height:1}
+.uip-g{margin:0 0 12px}.uip-g small{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin:0 4px 6px}
+.uip-o{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.uip-o button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;border:1px solid var(--c-line);background:var(--card);color:var(--ink);border-radius:14px;padding:9px 10px;min-height:44px}
+.uip-o button b{font-weight:600;font-size:14px}.uip-o button span{font-size:12px;color:var(--ink-3);line-height:1.35}
+.uip-o button:hover{background:var(--c-hover)}
+.uip-o button.on{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}.uip-o button.on span{color:inherit;opacity:.85}
+.uip-f{margin:2px 4px 2px;font-size:12px;color:var(--ink-3)}
+@media (max-width:560px){.ui-pop{left:12px;right:12px;width:auto;top:calc(70px + var(--sat,0px))}}
+@media print{.ui-btn,.ui-pop{display:none!important}}
+
+/* density: compact = more rows on screen, same readability */
+html[data-ui-density=compact] .sheet{padding:20px}
+html[data-ui-density=compact] .card{padding:14px 16px}
+html[data-ui-density=compact] .grid{gap:12px}
+html[data-ui-density=compact] th{padding-block:9px}
+html[data-ui-density=compact] td{padding-block:7px}
+html[data-ui-density=compact] .head{margin-bottom:14px}
+html[data-ui-density=compact] .nav a{padding-block:6px}
+html[data-ui-density=compact] #view .card.kpi{min-height:96px;padding:12px 14px}
+/* text size: large = +1-1.5px everywhere that matters */
+html[data-ui-text=large] body{font-size:16.5px}
+html[data-ui-text=large] td{font-size:15px;padding-inline:12px}
+html[data-ui-text=large] th{font-size:14px}
+html[data-ui-text=large] .nav a{font-size:15.5px}
+html[data-ui-text=large] .chip,html[data-ui-text=large] .card .sub{font-size:14px}
+
+/* ================= evening mode: tokens (display.js converts the hand-written colors of every screen) ================= */
+html[data-ui-theme=night]{
+  color-scheme:dark;
+  --c-sheet:#13252b; --card:#1a2f36; --card-strong:#1e353c; --card-line:#2a454d; --c-subtle:#21393f; --c-hover:#203c43; --c-line:#2e4a52;
+  --ink:#dfe9eb; --ink-2:#b4c6cb; --ink-3:#97aeb5;
+  --btn:#6cc3b7; --btn-ink:#062420;
+  --good:#63c9a0; --warn:#e3b05c; --bad:#f0958e; --brand-ink:#86dccf; --brand-deep:#56b7aa;
+  --good-bg:rgba(99,201,160,.14); --warn-bg:rgba(227,176,92,.14); --bad-bg:rgba(240,149,142,.14);
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 8px 20px -12px rgba(0,0,0,.6);
+}
+html[data-ui-theme=night][data-ui-theme] .sea{background:linear-gradient(165deg,#0a2731 0%,#071c24 50%,#05141a 100%)}
+html[data-ui-theme=night][data-ui-theme] .side{background:linear-gradient(180deg,#0d2f39,#09222a)}
+html[data-ui-theme=night][data-ui-theme] .sheet{background:var(--c-sheet);border-color:rgba(255,255,255,.07);box-shadow:0 24px 60px -30px rgba(0,0,0,.8)}
+html[data-ui-theme=night][data-ui-theme] .sheet,html[data-ui-theme=night][data-ui-theme] .drawer,html[data-ui-theme=night][data-ui-theme] .modal,html[data-ui-theme=night][data-ui-theme] .notif-pop,html[data-ui-theme=night][data-ui-theme] .ui-pop{color-scheme:dark}
+html[data-ui-theme=night][data-ui-theme] .drawer{background:#14282e}
+html[data-ui-theme=night][data-ui-theme] th{background:#1d343b}
+html[data-ui-theme=night][data-ui-theme] .btn.dark:hover{background:#7fcfc4}
+html[data-ui-theme=night][data-ui-theme] .btn.dark{box-shadow:none}
+html[data-ui-theme=night][data-ui-theme] input:not([type=checkbox]):not([type=radio]),html[data-ui-theme=night][data-ui-theme] select,html[data-ui-theme=night][data-ui-theme] textarea{color-scheme:dark}
+/* typed text in every field stays readable (some screens pin -webkit-text-fill-color, which beats color) */
+html[data-ui-theme=night][data-ui-theme] input:not([type=checkbox]):not([type=radio]):not([type=range]),html[data-ui-theme=night][data-ui-theme] select,html[data-ui-theme=night][data-ui-theme] textarea{color:var(--ink);-webkit-text-fill-color:var(--ink);caret-color:var(--ink)}
+html[data-ui-theme=night][data-ui-theme] ::placeholder{color:var(--ink-3);-webkit-text-fill-color:var(--ink-3);opacity:1}
+html[data-ui-theme=night][data-ui-theme] option{background:#1a2f36;color:var(--ink)}
+/* inline style="background:#fff" boxes in screen templates */
+html[data-ui-theme=night] [style*="background:#fff"],html[data-ui-theme=night] [style*="background: #fff"],html[data-ui-theme=night] [style*="background:white"],html[data-ui-theme=night] [style*="background: white"],html[data-ui-theme=night] [style*="background: rgb(255, 255, 255)"],html[data-ui-theme=night] [style*="background-color: rgb(255, 255, 255)"],html[data-ui-theme=night] [style*="background:#ffffff"]{background:var(--card)!important}
+html[data-ui-theme=night] img,html[data-ui-theme=night] video{filter:brightness(.92)}

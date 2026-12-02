@@ -1,0 +1,14 @@
+/* list screens: breathing room between tiles, filter row and table (Orel 2026-11-23 "נראה אחד על השני") */
+#view .grid+.toolbar{margin-top:20px}
+#view .toolbar+.tbl-wrap,#view .more-note+.tbl-wrap{margin-top:4px}
+/* לידים חדשים: compact tiles, label on one side, number on the other */
+#view .nl-kpis{gap:12px}
+#view .nl-kpis .card.kpi{min-height:0;padding:14px 18px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+#view .nl-kpis .card.kpi .val{font-size:28px}
+/* one clean filter bar */
+#view .nl-bar{background:var(--card,#fff);border:1px solid var(--card-line,rgba(10,36,48,.08));border-radius:18px;padding:8px;gap:8px;box-shadow:var(--shadow-sm,0 1px 2px rgba(10,36,48,.05))}
+#view .nl-bar .field,#view .nl-bar .sel{height:40px;border-radius:12px;background:rgba(10,36,48,.04);border:1px solid transparent}
+#view .nl-bar .field:focus-within,#view .nl-bar .sel:focus{border-color:rgba(13,107,98,.35);background:#fff}
+#view .nl-bar .sel{flex:0 0 190px;max-width:190px}
+#view .nl-bar .seg{flex:none}
+@media (max-width:760px){#view .nl-kpis .card.kpi{padding:12px 14px}#view .nl-kpis .card.kpi .val{font-size:24px}#view .nl-bar .sel{flex:1 1 100%;max-width:none}}

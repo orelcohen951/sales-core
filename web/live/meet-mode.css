@@ -1,0 +1,20 @@
+/* מצב פגישה: hides the side menu and everything internal around the current screen, so a client in a meeting
+   sees only the screen itself. Toggled by #meetBtn in the header (meet-mode.js), remembered on this device. */
+.meet-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(10,36,48,.14);background:rgba(255,255,255,.75);color:#0a2430;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.meet-btn:hover{background:#fff}
+.meet-btn:focus-visible{outline:2px solid #0d6b62;outline-offset:2px}
+.meet-btn svg{width:18px;height:18px;flex:none}
+body.meet .meet-btn{background:#0a2430;color:#fff;border-color:#0a2430}
+body.meet .app{grid-template-columns:minmax(0,1fr)}
+body.meet .side,body.meet .bnav,body.meet .top .search,body.meet .demo-chip,body.meet #aiBtn,body.meet #bellBtn,
+body.meet .ibtn.help,body.meet #roleSwitch,body.meet .demo-bar,body.meet .nav-tour{display:none!important}
+body.meet .top{justify-content:flex-end}
+@media (max-width:560px){
+  .meet-btn{width:38px;height:38px;padding:0;justify-content:center}
+  .meet-btn span{display:none}
+  body.meet .meet-btn{width:auto;padding:0 14px}
+  body.meet .meet-btn span{display:inline}
+  body.meet .app{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  body.meet .top-actions{position:static}
+}
+@media print{.meet-btn{display:none!important}}

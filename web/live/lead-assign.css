@@ -1,0 +1,12 @@
+/* lead-assign.js: managers hand leads to the team (2026-11-22) */
+.la-box{max-width:460px}
+.la-people{display:grid;gap:8px;margin:10px 0}
+.la-p{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(10,36,48,.16);border-radius:12px;cursor:pointer}
+.la-p:has(input:checked){border-color:var(--brand,#0d6b62);background:rgba(13,107,98,.08)}
+.la-p small{margin-inline-start:auto;color:var(--ink-3,#556d76)}
+.la-p.now small{font-weight:600}
+.la-fresh{display:flex;gap:8px;align-items:flex-start;margin:6px 0 8px;font-size:14px}
+.la-ck{display:inline-flex;align-items:center;margin-inline-end:8px;vertical-align:middle;cursor:pointer}
+.la-ck input{width:18px;height:18px;cursor:pointer}
+.la-bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;padding:10px 14px;border-radius:16px;background:var(--surface,#fff);box-shadow:0 10px 30px rgba(10,36,48,.22);border:1px solid rgba(10,36,48,.12);max-width:calc(100vw - 32px)}
+.la-mine .tbl-wrap{margin-top:6px}

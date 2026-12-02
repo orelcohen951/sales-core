@@ -1,0 +1,18 @@
+/* search anything -> client card (gsearch.js) */
+.gs-pop{position:fixed;z-index:400;max-height:min(70vh,520px);overflow:auto;background:#fff;color:var(--ink,#0a2430);border:1px solid rgba(14,116,144,.25);border-radius:14px;box-shadow:0 14px 40px rgba(6,32,42,.22);padding:6px;direction:rtl;text-align:right}
+.gs-pop[hidden]{display:none}
+.gs-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:right;background:none;border:0;border-radius:10px;padding:9px 10px;cursor:pointer;color:inherit;font:inherit}
+.gs-row:hover,.gs-row.on{background:rgba(14,116,144,.1)}
+.gs-n{display:flex;gap:8px;align-items:baseline;min-width:0;flex-wrap:wrap}.gs-n b{font-weight:600}.gs-n small{opacity:.7;font-size:12.5px}
+.gs-s{font-size:12px;opacity:.75;align-self:center;white-space:nowrap}
+.gs-w{grid-column:1/-1;font-size:12.5px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gs-w em{font-style:normal;opacity:.7}
+.gs-w mark{background:rgba(250,204,21,.45);color:inherit;border-radius:3px;padding:0 1px}
+.gs-all{display:block;width:100%;background:none;border:0;border-top:1px solid rgba(14,116,144,.15);margin-top:4px;padding:10px;color:#0e7490;font:inherit;font-weight:600;cursor:pointer;text-align:center}
+.gs-note{padding:10px;font-size:13px;opacity:.75}
+.gs-home{margin-bottom:16px;padding:10px 14px}
+.gs-home-box{display:flex;align-items:center;gap:10px;min-height:48px;color:var(--ink-2,#3b5563)}
+.gs-home-box input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink,#0b1f29)}
+.gs-home:focus-within{outline:2px solid #0e7490;outline-offset:2px}
+body.meet .gs-home,body.meet .gs-pop{display:none!important}
+html[data-ui-theme=night] .gs-pop{background:var(--c-sheet,#13252b);border-color:var(--c-line,#2e4a52)}
+html[data-ui-theme=night] .gs-all{color:var(--brand-ink,#86dccf)}

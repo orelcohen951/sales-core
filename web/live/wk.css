@@ -1,0 +1,90 @@
+/* שעון נוכחות (wk-clock.js, 0170): header button for Tamara + Mor, "שעות עבודה" screen */
+.wk-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid transparent;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.wk-btn[hidden]{display:none!important}
+.wk-btn.off{background:var(--good,#18a058);color:#fff}
+.wk-btn.on{background:var(--card-strong,#fff);color:var(--ink,#0a2430);border-color:var(--good,#18a058)}
+.wk-btn.on b{font-variant-numeric:tabular-nums;color:var(--good,#18a058)}
+.wk-btn.stale{background:var(--bad-bg,#fde8e6);color:var(--bad,#c0392b);border-color:var(--bad,#c0392b)}
+.wk-btn:focus-visible{outline:2px solid #0d6b62;outline-offset:2px}
+.wk-btn i{font-style:normal}
+.wk-dot{width:9px;height:9px;border-radius:50%;background:var(--good,#18a058);box-shadow:0 0 0 3px rgba(24,160,88,.2);animation:wkp 2s ease-in-out infinite}
+@keyframes wkp{50%{box-shadow:0 0 0 6px rgba(24,160,88,.05)}}
+@media (prefers-reduced-motion:reduce){.wk-dot{animation:none}}
+@media (max-width:560px){.wk-btn{height:38px;min-width:38px;padding:0 10px;font-size:12.5px;justify-content:center}.wk-btn span{display:none}.wk-btn.off,.wk-btn.stale{padding:0}}
+body.meet .wk-btn{display:none!important}
+.wk-f{display:grid;gap:4px;margin:6px 0 4px;font-size:13px}
+.wk-f input{font:inherit;font-size:18px;padding:8px 10px;border-radius:10px;border:1px solid var(--c-line,rgba(10,36,48,.18));background:var(--card-strong,#fff);color:inherit;max-width:180px}
+.wk-mon{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wk-mon b{min-width:96px;text-align:center}
+.wk-sum{display:flex;gap:10px 22px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.wk-tot{margin-inline-start:auto}
+.wk-grid{align-items:start}
+.wk-p{padding:16px 18px;display:grid;gap:12px}
+.wk-ph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wk-ph h3{margin:0;font-size:18px}
+.wk-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wk-k div{display:grid;gap:2px;padding:10px;border-radius:12px;background:var(--c-subtle,rgba(10,36,48,.04));text-align:center}
+.wk-k b{font-size:22px;font-variant-numeric:tabular-nums;color:var(--brand-deep,#0b6e7a)}
+.wk-k small{font-size:12.5px;color:var(--ink-2,#55656d)}
+.wk-days{display:grid;gap:2px;max-height:520px;overflow:auto}
+.wk-day{display:grid;grid-template-columns:62px minmax(0,1fr) 52px;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--c-line,rgba(10,36,48,.08));font-size:14px;font-variant-numeric:tabular-nums}
+.wk-day.open{background:var(--warn-bg,#fff4e0)}
+.wk-dd{color:var(--ink-2,#55656d)}
+.wk-ss{display:flex;flex-wrap:wrap;gap:4px 12px}
+.wk-s{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.wk-r{font-variant-numeric:tabular-nums}
+.wk-s.open b{color:var(--bad,#c0392b);font-weight:600}
+.wk-s small{color:var(--ink-3,#7a888f);font-size:11.5px}
+.wk-s .linkb{font-size:12px}
+.wk-dm{text-align:end}
+.wk-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px;border-radius:12px;background:var(--c-subtle,rgba(10,36,48,.04));width:100%}
+.wk-form label{display:grid;gap:4px;font-size:12.5px}
+.wk-form input{font:inherit;padding:7px 9px;border-radius:10px;border:1px solid var(--c-line,rgba(10,36,48,.18));background:var(--card-strong,#fff);color:inherit;min-width:0}
+.wk-form .wk-note{grid-column:1/-1}
+.wk-fb{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.wk-del{margin-inline-start:auto;color:var(--bad,#c0392b)}
+@media (max-width:700px){.wk-form{grid-template-columns:1fr 1fr}.wk-form label:first-child{grid-column:1/-1}.wk-tot{margin-inline-start:0}}
+@media print{.wk-btn{display:none!important}}
+.wk-rf{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+.wk-rf .wk-f{margin:4px 0}
+.wk-rf select,.wk-rf input{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--c-line,rgba(10,36,48,.18));background:var(--card-strong,#fff);color:inherit;width:100%;max-width:none;min-width:0}
+.wk-tot2{margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.wk-h4{margin:16px 0 6px;font-size:14px}
+.wk-rec{display:grid;gap:2px;max-height:220px;overflow:auto}
+.wk-ri{display:grid;grid-template-columns:70px 1fr 48px auto auto;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px solid var(--c-line,rgba(10,36,48,.08));font-size:14px;font-variant-numeric:tabular-nums}
+.wk-ri .linkb{font-size:12.5px}
+.wk-none{color:var(--ink-2,#55656d);font-size:13px;margin:6px 0 0}
+@media (max-width:560px){.wk-rf{grid-template-columns:1fr 1fr}.wk-rf label:first-child{grid-column:1/-1}.wk-btn.on b{display:inline}}
+.wk-ov .md-box{width:min(500px,calc(100vw - 32px));max-width:none}
+/* 0183 כניסה / יציאה */
+.wk-btn.in{background:var(--card-strong,#fff);color:var(--bad,#c0392b);border-color:var(--bad,#c0392b)}
+.wk-btn.in b,.wk-btn.off b{font-variant-numeric:tabular-nums;margin-inline-start:2px}
+.wk-btn.off b{opacity:.9}
+.wk-big{display:block;width:100%;margin:12px 0 8px;padding:16px;border:0;border-radius:14px;font:inherit;font-size:22px;font-weight:700;cursor:pointer;color:#fff}
+.wk-big.in{background:var(--good,#18a058)}
+.wk-big.out{background:var(--bad,#c0392b)}
+.wk-big:disabled{opacity:.6;cursor:wait}
+.wk-big:focus-visible{outline:3px solid #0d6b62;outline-offset:2px}
+.wk-todt{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+.wk-todt b{font-size:30px;color:var(--brand-deep,#0b6e7a)}
+.wk-todt span,.wk-todt small{color:var(--ink-2,#55656d);font-size:13px}
+.wk-ri{grid-template-columns:52px 1fr 48px auto}
+.wk-ri.open{background:var(--warn-bg,#fff4e0)}
+.wk-ri em{font-style:normal;font-size:12.5px;color:var(--bad,#c0392b)}
+.wk-ra{display:inline-flex;gap:10px}
+.wk-rd{display:flex;justify-content:space-between;padding:8px 2px 2px;font-size:13px;font-weight:600;color:var(--ink-2,#55656d)}
+@media (max-width:560px){.wk-btn.in{padding:0 10px}.wk-btn.in b{display:inline}.wk-btn.off b{display:none}}
+.wk-btn small{font-size:11.5px;font-weight:500;opacity:.75}
+.wk-man{font-size:11.5px;color:var(--ink-3,#7a888f)}
+@media (max-width:560px){.wk-btn small{display:none}}
+.wk-ri{grid-template-columns:minmax(0,1fr) 48px auto auto}.wk-ri bdi{white-space:nowrap}
+.wk-rf2{grid-template-columns:1.4fr 1fr 1fr}
+.wk-rt{grid-template-columns:minmax(0,1fr) auto auto}
+.wk-rt b{font-variant-numeric:tabular-nums}
+/* 0201 כניסה ואז יציאה, מוקלדות */
+.wk-ri{grid-template-columns:96px minmax(0,1fr) auto}
+.wk-ri b{text-align:start}
+.wk-rf.wk-rf1{grid-template-columns:minmax(0,200px)}
+/* 2/12 13:23 סה״כ ליום: היום / אתמול */
+.wk-qd{display:flex;gap:8px;margin:4px 0 6px}
+.wk-qd .btn.on{background:var(--brand-deep,#0b6e7a);color:#fff;border-color:transparent}

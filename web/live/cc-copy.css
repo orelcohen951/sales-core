@@ -1,0 +1,13 @@
+/* copy buttons in the client card (cc-copy.js, Orel 2026-11-30) */
+.ccp{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;padding:0;border-radius:8px;border:1px solid rgba(10,36,48,.14);background:#fff;color:var(--ink-2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ccp:hover{color:var(--brand-ink);border-color:var(--brand-deep)}
+.ccp.ok{background:var(--good);border-color:var(--good);color:#fff}
+.ccp svg{pointer-events:none}
+.cc-phr{display:inline-flex;align-items:center;gap:8px;justify-self:start}
+.ccp-w{position:relative;min-width:0}
+.ccp-w .df input{padding-inline-end:42px}
+.ccp-w>.ccp{position:absolute;bottom:5px;inset-inline-end:5px}
+.ccp-v{display:inline-flex;align-items:center;gap:8px}
+.ccp-v>span{white-space:nowrap}
+.cc-a[data-ccp].ok{border-color:var(--good);color:var(--good)}
+@media (max-width:560px){.ccp{width:36px;height:36px}.ccp-w .df input{height:46px;padding-inline-end:48px}.ccp-w>.ccp{bottom:5px}}

@@ -1,0 +1,18 @@
+/* העלאת קבצים ללקוח בסקירה (lead-files.js, 0174) */
+.dph{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--glass,rgba(127,127,127,.06));display:grid;gap:10px}
+.dph-h{display:flex;align-items:center;gap:8px}
+.dph-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.dph-t{position:relative;display:grid;gap:4px;min-width:0}
+.dph-open{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:12px;border:1px solid var(--line,rgba(10,36,48,.15));background:var(--card-strong,#fff);overflow:hidden;cursor:pointer;padding:0}
+.dph-open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dph-ic{font-size:28px}
+.dph-t small{display:grid;font-size:12px;color:var(--ink-2,#55656d);min-width:0}
+.dph-t small>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dph-n{unicode-bidi:plaintext;color:var(--ink,#0a2430);font-weight:500}
+.dph-x{position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(10,36,48,.65);color:#fff;font-size:17px;line-height:1;cursor:pointer}
+.dph-drop{display:block;border:2px dashed rgba(10,36,48,.25);border-radius:14px;padding:18px 14px;text-align:center;cursor:pointer;background:rgba(255,255,255,.4);transition:background .15s,border-color .15s}
+.dph-drop b{display:block;font-size:15px;margin-bottom:2px}
+.dph-drop small{color:var(--ink-2,#55656d);font-size:12px}
+.dph-drop:hover,.dph-drop:focus-visible,.dph-drop.over{background:rgba(95,206,191,.22);border-color:var(--brand,#1aa39a);outline:none}
+.dph-drop.busy{cursor:progress;opacity:.8}
+html[data-ui-theme=night] .dph-drop{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.22)}

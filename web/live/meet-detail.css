@@ -1,0 +1,17 @@
+/* פרטי פגישה (meet-detail.js) */
+.mtd-wrap{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px}
+.mtd-bg{position:absolute;inset:0;background:rgba(5,20,28,.45)}
+.mtd-wrap .mtd{position:relative;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--card-strong,#fff);border-radius:20px;padding:20px;box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+.mtd .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.mtd h3{margin:0;font-size:18px}
+.mtd-g{display:grid;gap:8px}
+.mtd-r{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:baseline;font-size:14px}
+.mtd-r span{color:var(--ink-2,#5b6b73);font-size:13px}
+.mtd-r b{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.mtd-r a{color:inherit}
+.mtd-n{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,rgba(0,0,0,.08));font-size:13px}
+.mtd-n>span{color:var(--ink-2,#5b6b73);display:block;margin-bottom:6px}
+.mtd-n p{margin:0 0 6px;line-height:1.45}
+.mtd-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.mtd-mut{color:var(--ink-2,#5b6b73);font-size:12px}
+@media (max-width:560px){.mtd-r{grid-template-columns:80px 1fr}.mtd-wrap{place-items:end center;padding:8px}.mtd-wrap .mtd{border-radius:18px}}

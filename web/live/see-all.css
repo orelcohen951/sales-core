@@ -1,0 +1,5 @@
+.sa-banner{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--warn-bg,#fff6e0);color:var(--ink,#3a2e00);border:1px solid var(--warn-line,#f0d48a);font-size:14px;line-height:1.5}
+.sa-banner b{font-weight:700}
+body.sa-ro #view :is(input,select,textarea,[contenteditable="true"]):not([data-lrn]){pointer-events:none!important;opacity:.7}
+body.sa-ro #view :is(button,a,[role="button"],[data-x]):not([data-x="ctab"]):not([data-x="back"]):not([data-cnav]):not(.cnav-b):not([role="tab"]):not(.sa-banner *):not([data-lrn]){pointer-events:none!important;opacity:.5!important}
+.sa-banner.sa-ed{background:var(--ok-bg,#e9f7ef);border-color:var(--ok-line,#9fd8b5);color:var(--ink,#0f3d24)}

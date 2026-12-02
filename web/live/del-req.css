@@ -1,0 +1,12 @@
+/* 0160 בקשת מחיקה: strip on the client card (managers) + reason box in the dialog */
+.drq-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#fdecea;border:1px solid #e8a39b;color:#7a1d12}
+.drq-strip>div:first-child{display:grid;gap:2px}
+.drq-strip small{color:#7a1d12;opacity:.85}
+.drq-acts{display:flex;gap:8px;flex-wrap:wrap}
+.drq-acts .drq-del span,.drq-card .drq-del span{margin-inline-start:4px}
+.drq-why{display:grid;gap:4px;margin:8px 0 4px}
+.drq-why textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line,#d8dbe2);background:var(--card,#fff);color:inherit;resize:vertical}
+.drq-card{margin-bottom:14px}
+.drq-card .md-row a{color:inherit}
+html[data-ui-theme=night] .drq-strip{background:#3a1f1c;border-color:#7a3a33;color:#f6d2cd}
+html[data-ui-theme=night] .drq-strip small{color:#f6d2cd}

@@ -1,0 +1,21 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-hebrew": "^5.1.0",
+    "@fontsource/rubik": "^5.1.0",
+    "@supabase/supabase-js": "^2.118.0",
+    "esbuild": "^0.23.1",
+    "pdfjs-dist": "^3.11.174",
+    "three": "^0.128.0",
+    "xlsx": "^0.18.5"
+  }
+}

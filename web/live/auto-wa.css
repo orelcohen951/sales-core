@@ -1,0 +1,35 @@
+/* client automations screen (auto-wa.js) */
+.aw-mode{margin-bottom:14px;display:grid;gap:10px}
+.aw-mode-live{border:2px solid #1f9d55}.aw-mode-test{border:2px solid #d9a400}.aw-mode-shadow{border:2px dashed #6b7c85}
+.aw-btns{display:flex;gap:8px;flex-wrap:wrap}.aw-btns .btn[disabled]{opacity:.55;cursor:not-allowed}
+.aw-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.aw-row label{display:grid;gap:3px;font-size:13px}
+.aw-row input,.aw-step input,.aw-step textarea,.sup-add input[data-aw-v]{font:inherit;padding:7px 9px;border-radius:10px;border:1px solid rgba(10,36,48,.2);background:#fff;color:#04161d;color-scheme:light}
+.aw-today{font-size:14px}
+.aw-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.aw-tabs .chip{cursor:pointer;border:1px solid rgba(10,36,48,.15);background:#fff;color:#04161d;padding:6px 12px}.aw-tabs .chip.on{background:var(--brand,#0a7ea4);color:#fff}
+.aw-wave{font-size:16px;margin:16px 4px 8px;color:#04161d}
+.aw-flow{margin-bottom:12px}.aw-flow.on{box-shadow:0 0 0 2px rgba(31,157,85,.35)}
+.aw-code{font-weight:400;color:#6b7c85;font-size:12px}
+.aw-stats{font-size:13px;color:#3a5560;margin-bottom:8px}
+.aw-steps{display:grid;gap:8px}
+.aw-step{background:rgba(10,36,48,.04);border-radius:10px;padding:8px 10px;font-size:14px}.aw-step.off{opacity:.55}
+.aw-step.edit{display:grid;gap:6px}.aw-step.edit textarea{width:100%;box-sizing:border-box}
+.aw-sh{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.aw-sh label{display:grid;gap:3px;font-size:12px}.aw-sh input[type=number]{width:110px}.aw-on{display:flex!important;align-items:center;gap:4px}
+.aw-w{font-weight:700;margin-left:6px}.aw-txt{margin-top:4px;white-space:normal;line-height:1.5}
+.aw-done{display:grid;gap:4px}.aw-note{color:#3a5560;font-size:13px;margin:12px 4px}
+.aw-demo{margin-top:18px}.aw-demo>summary{cursor:pointer;padding:8px 4px;color:#3a5560}
+.aw-24h{border-inline-start:4px solid #d08a00}.aw-24h p{margin:4px 0}
+.aw-tpl-ed{margin-top:6px}.aw-tpl-ed input{min-width:220px}
+/* WhatsApp group tab (wa-group.js, 0045) */
+.wg-rows{display:grid;gap:8px;margin:8px 0}
+.wg-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(140px,1fr) auto auto;gap:8px;align-items:center}
+.wg-row input[type=text],.wg-row input[type=tel],.wg-p1 input[type=text],.wg-p1 textarea,.wg-text input:not([type=checkbox]),.wg-text textarea,.wg-text select{font:inherit;padding:7px 9px;border-radius:10px;border:1px solid rgba(10,36,48,.2);background:#fff;color:#04161d;box-sizing:border-box;width:100%}
+.wg-row label{font-size:13px;white-space:nowrap}
+.wg-p1{border-top:1px solid rgba(10,36,48,.1);padding-top:10px;margin-top:10px;display:grid;gap:8px}
+.wg-chk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.wg-text label:not(.aw-on),.wg-p1>label{display:grid;gap:4px;font-size:13px;margin-bottom:8px}
+@media (max-width:640px){.wg-row{grid-template-columns:1fr 1fr}}
+/* 0094: videos into the support group */
+.gv-step>label{display:grid;gap:4px;font-size:13px;margin-bottom:8px}
+.gv-step>label input,.gv-step>label textarea,.gv-step .aw-row input,.gv-step select{font:inherit;padding:7px 9px;border-radius:10px;border:1px solid rgba(10,36,48,.2);background:#fff;color:#04161d;box-sizing:border-box}
+.gv-step>label input,.gv-step>label textarea{width:100%}
+.gv-step .aw-row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}

@@ -1,0 +1,15 @@
+/* רענון בלי טעינה + "נכנס לכם ליד חדש" (2026-11-24, live-sync.js) */
+#syncBtn.spin svg{animation:ls-spin .8s linear infinite}
+@keyframes ls-spin{to{transform:rotate(-360deg)}}
+#nlAlert{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-140%);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s;display:flex;align-items:center;gap:12px;width:min(520px,calc(100% - 32px));padding:12px 14px;border-radius:16px;background:var(--card-strong,#f6fcfc);color:var(--ink,#0a2430);border:2px solid #2aa7d8;box-shadow:0 18px 40px -14px rgba(0,0,0,.55);pointer-events:none}
+#nlAlert.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#nlAlert .nla-ic{font-size:26px;line-height:1}
+#nlAlert .nla-t{flex:1;min-width:0;display:grid;gap:2px}
+#nlAlert .nla-t b{font-size:15.5px}
+#nlAlert .nla-t span{font-size:13.5px;color:var(--ink-2,#3f5f69);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nlAlert .nla-b{display:flex;align-items:center;gap:6px}
+#nlAlert .nla-x{width:32px;height:32px;border-radius:50%;border:1px solid var(--card-line,#d9e6e8);background:transparent;color:inherit;font-size:14px;display:grid;place-items:center;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#nlAlert{transition:none}#syncBtn.spin svg{animation:none}}
+#nlAlert .btn.pri{background:var(--btn,#0b1a20);color:var(--btn-ink,#f3fbfb);border-color:transparent}
+/* phone: one more round button in the header; keep the row clear of the logo */
+@media (max-width:420px){.top-actions .ibtn.help{display:none}.top-actions{gap:4px!important}.top-actions .ibtn,.top-actions .avatar,.top-actions .meet-btn{width:34px!important;height:34px!important;min-width:34px!important}.top-actions .ibtn svg{width:16px;height:16px}}
