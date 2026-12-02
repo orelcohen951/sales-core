@@ -1,0 +1,16 @@
+/* ליד כפול: compare + merge (lead-merge.js) */
+.dup-chip{cursor:pointer}
+.dup-chip:hover,.dup-chip:focus-visible{filter:brightness(.95);outline:2px solid rgba(180,35,24,.35);outline-offset:1px}
+.lm-from{background:rgba(37,99,235,.08);color:#1d4ed8;border:1px solid rgba(37,99,235,.25);cursor:help}
+.lm-box{max-width:760px;max-height:calc(100dvh - 32px);overflow:auto}
+.lm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.lm-col{border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:12px;display:grid;gap:8px;align-content:start}
+.lm-col.here{background:rgba(127,127,127,.06)}
+.lm-top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.lm-col dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px}
+.lm-col dt{opacity:.65}.lm-col dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.lm-acts{display:flex;gap:8px;flex-wrap:wrap}
+.lm-opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid rgba(127,127,127,.25);cursor:pointer}
+.lm-opt:has(input:checked){border-color:#2563eb;background:rgba(37,99,235,.07)}
+.lm-opt span{display:grid;gap:2px}.lm-opt small{opacity:.7}
+.lm-what{font-size:13px;opacity:.85}

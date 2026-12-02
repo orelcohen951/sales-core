@@ -1,0 +1,8 @@
+.fbf{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,rgba(127,127,127,.2))}
+.fbf-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fbf-l{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto}
+.fbf-i{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:var(--glass,rgba(127,127,127,.06))}
+.fbf-ic{flex:none}
+.fbf-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext;text-align:right}
+.fbf-i small{flex:none;opacity:.7}
+.fbf-i .btn{flex:none}

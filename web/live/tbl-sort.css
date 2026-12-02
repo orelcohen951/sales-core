@@ -1,0 +1,9 @@
+/* sortable list tables (tbl-sort.js) */
+th.ts-h{cursor:pointer;user-select:none;transition:color .15s}
+th.ts-h::after{content:attr(data-ts-arrow);margin-inline-start:6px;font-size:10px;opacity:.35}
+th.ts-h:hover{color:var(--ink,#04161d)}th.ts-h:hover::after{opacity:.7}
+th.ts-h.ts-on{color:var(--teal,#0d6b62);font-weight:600}th.ts-h.ts-on::after{opacity:1}
+th.ts-h:focus-visible{outline:2px solid var(--teal,#0d6b62);outline-offset:-2px;border-radius:6px}
+tr.ts-hide{display:none}
+tr.ts-grp td{background:rgba(13,107,98,.06);color:var(--teal,#0d6b62);font-size:13px;padding-block:8px;border-top:1px solid rgba(13,107,98,.15)}
+tr.ts-grp span{color:var(--ink-3);font-weight:400}

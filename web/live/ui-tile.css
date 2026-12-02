@@ -1,0 +1,35 @@
+/* ---- one simple tile for the whole system (Orel 2026-11-18: "פשוט ונעים לעין" everywhere) ----
+   Every .card.kpi tile shows only: title, one big number, "מתוך יעד X" + thin bar when there is a target, ONE chip.
+   Secondary lines (.hint) are not removed: they open with "פרטים" on the tile. Calm colors, equal heights per row.
+   The company dashboard has its own tile (company-dash.js, .cd-s) in the same look. */
+#view .card.kpi{gap:6px;padding:16px 18px;min-height:118px}
+#view .card.kpi:hover{transform:translateY(-2px)}
+#view .card.kpi .ic{display:none}
+#view .card.kpi .lbl{order:1;font-size:14px;font-weight:500;color:var(--ink-2);line-height:1.35}
+#view .card.kpi .val{order:2;font-size:30px;line-height:1.1;color:#04161d}
+#view .card.kpi .ut-of{order:3;font-size:12.5px;color:var(--ink-3)}
+#view .card.kpi .ut-bar{order:3;position:relative;height:6px;border-radius:99px;background:rgba(10,36,48,.08);overflow:visible}
+#view .card.kpi .ut-bar>i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;background:var(--brand-deep)}
+#view .card.kpi .ut-bar>i.ok{background:var(--good)}#view .card.kpi .ut-bar>i.bad{background:var(--bad)}
+#view .card.kpi .ut-bar>b{position:absolute;top:-3px;width:2px;height:12px;border-radius:2px;background:#04161d;opacity:.45}
+#view .card.kpi .chg{order:4;position:static;align-self:flex-start;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+#view .card.kpi .chg~.chg{display:none}
+#view .card.kpi .hint,#view .card.kpi .sub{order:6;display:none;font-size:12.5px;color:var(--ink-3);line-height:1.5}
+#view .card.kpi.ut-open .hint,#view .card.kpi.ut-open .sub{display:block}
+#view .card.kpi .ut-more{order:5;margin-top:auto;align-self:flex-start;border:0;background:none;padding:2px 0;font:inherit;font-size:12.5px;color:var(--brand-ink);cursor:pointer}
+#view .card.kpi .ut-more::after{content:" ▾"}#view .card.kpi.ut-open .ut-more::after{content:" ▴"}
+#view .card.kpi .ut-more:focus-visible{outline:2px solid var(--brand-deep);outline-offset:2px;border-radius:4px}
+/* calm colors: the bright gradient tile becomes a light tint with an accent edge */
+#view .card.kpi.feature{background:linear-gradient(rgba(95,206,191,.2),rgba(95,206,191,.2)),rgba(255,255,255,.72);border-color:rgba(28,154,138,.28);border-inline-start:3px solid var(--brand-deep)}
+#view .card.kpi.feature .lbl{color:var(--ink-2)}
+/* manager KPIs "בלי שיחה יוצאת": colored number + thin edge instead of a red box */
+#view .card.kpi.k-idle{border:1px solid rgba(10,36,48,.1);border-inline-start-width:3px}
+#view .card.kpi.k-idle-ok{border-inline-start-color:var(--good)}
+#view .card.kpi.k-idle-warm{border-inline-start-color:var(--warn)}
+#view .card.kpi.k-idle-late{border-inline-start-color:var(--bad);background:rgba(255,255,255,.62)}
+@media (max-width:760px){#view .card.kpi{min-height:100px;padding:13px 14px}#view .card.kpi .val{font-size:26px}#view .card.kpi .lbl{font-size:13px}}
+#view .card.kpi.k-idle-ok .val{color:var(--good)}#view .card.kpi.k-idle-warm .val{color:var(--warn)}#view .card.kpi.k-idle-late .val{color:var(--bad)}#view .card.kpi.k-idle-off .val{color:#6b7c85}
+#view .card.kpi .ut-more{color:var(--ink-3);font-size:12px}#view .card.kpi .ut-more:hover{color:var(--brand-ink)}
+
+/* pace 'on' state (paceState in ui-tile.js): calm brand teal */
+.chip.pon,.chg.pon{background:rgba(95,206,191,.2);color:var(--brand-ink)}#view .card.kpi .ut-bar>i.pon{background:#5fcebf}.cd-bar2 i.pon{background:#5fcebf}.cd-m-v.pon{color:var(--brand-ink)}

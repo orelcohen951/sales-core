@@ -1,0 +1,23 @@
+/* שאלון: שאלה אחת בכל עמוד */
+#qForm.qs-on fieldset.qq{display:none;margin:0;min-height:180px}
+#qForm.qs-on fieldset.qq.qs-cur{display:block;animation:qsIn .25s ease}
+@keyframes qsIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#qForm.qs-on fieldset.qq.qs-cur{animation:none}}
+#qForm.qs-on .qs-sec{margin:0 0 10px;font-size:13px;font-weight:600;color:#16936a;letter-spacing:.2px}
+#qForm.qs-on .qq legend{font-size:20px;line-height:1.35;margin-bottom:16px;font-family:var(--f-display)}
+#qForm.qs-on .qq legend span{display:none}
+#qForm.qs-on .opts{flex-direction:column;flex-wrap:nowrap;gap:10px}
+#qForm.qs-on .opts label{display:block}
+#qForm.qs-on .opts span{display:block;width:100%;padding:15px 18px;border-radius:16px;font-size:16px;text-align:start;transition:background .15s,border-color .15s}
+#qForm.qs-on .opts label:hover span{border-color:#5fcebf}
+#qForm.qs-on .num-in input{height:56px;font-size:20px}
+#qForm.qs-on .qq textarea{min-height:110px;font-size:16px}
+.qs-prog{margin:0 0 20px}
+.qs-prog-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;margin-bottom:8px}
+.qs-prog-t b{color:#0a2430}.qs-prog-t span{color:#16936a;font-weight:600}
+.qs-track{height:10px;border-radius:999px;background:rgba(10,36,48,.09);overflow:hidden}
+.qs-track i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#5fcebf,#16936a);transition:width .35s ease}
+.qs-nav{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.qs-nav .btn{width:100%;justify-content:center}
+.qs-nav .btn[hidden]{display:none}
+.qs-err{margin:12px 0 0;color:#c0392b;font-size:14px;font-weight:600}

@@ -1,0 +1,57 @@
+/* "יתרות לגבייה" (collect.js, 0162) */
+.col-k{margin-bottom:14px}
+.col-tabs{margin:0 0 12px}
+.col-l{display:grid;gap:12px}
+.col-i{padding:16px 18px;display:grid;gap:10px}
+.col-i.done{opacity:.85}
+.col-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.col-top h3{margin:0 0 4px;font-size:18px}
+.col-top small{display:block;color:var(--ink-2,#55656d);line-height:1.6}
+.col-bal{text-align:end;display:grid;gap:2px}
+.col-bal span{font-size:13px;color:var(--ink-2,#55656d)}
+.col-bal b{font-size:22px;font-variant-numeric:tabular-nums;color:var(--brand-deep,#0b6e7a)}
+.col-i.done .col-bal b{color:var(--good,#18a058)}
+.col-sum{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-variant-numeric:tabular-nums}
+.col-bar{height:8px;border-radius:99px;background:rgba(10,36,48,.08);overflow:hidden}
+.col-bar i{display:block;height:100%;background:var(--good,#18a058);border-radius:99px}
+.col-pays{margin:0;padding-inline-start:18px;display:grid;gap:4px;font-size:14px;font-variant-numeric:tabular-nums}
+.col-pays .linkb{font-size:12px;margin-inline-start:6px}
+.col-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;border-radius:12px;background:rgba(10,36,48,.03)}
+.col-form label{display:grid;gap:4px;font-size:13px}
+.col-form input,.col-form select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line,rgba(10,36,48,.18));background:var(--card-strong,#fff);color:inherit;min-width:0}
+.col-form .col-note{grid-column:1/-1}
+.col-fb{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+@media (max-width:700px){.col-form{grid-template-columns:1fr}.col-bal{text-align:start}}
+body.col-only header.top label.search,body.col-only #meetBtn,body.col-only .demo-chip,body.col-only #aiBtn,body.col-only .ly-btn{display:none!important}
+/* 0187 "גבייה מקבלן" (dev-collect.js) */
+.col-side{margin:0 0 14px}
+.col-side button{font-weight:600}
+.dv-st{display:inline-block;vertical-align:middle;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin-inline-start:6px;background:rgba(10,36,48,.07);color:var(--ink-2,#55656d)}
+.dv-st.dv-iv{background:rgba(11,110,122,.12);color:var(--brand-deep,#0b6e7a)}
+.dv-st.dv-p{background:rgba(214,150,20,.15);color:#8a5a00}
+.dv-st.dv-l{background:rgba(200,50,50,.12);color:#a32020}
+.dv-st.dv-ok{background:rgba(24,160,88,.13);color:#11753f}
+.dv-st.dv-n{background:rgba(120,90,200,.12);color:#5b3fa6}
+.dv-late{color:#a32020;font-weight:600}
+.dv-cx{opacity:.6}
+.dv-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;margin:0;font-size:14px}
+.dv-facts div{min-width:0}
+.dv-facts dt{font-size:12px;color:var(--ink-2,#55656d)}
+.dv-facts dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dv-note{margin:0;font-size:14px;color:var(--ink-2,#55656d)}
+.dv-miss{margin:0}
+.dv-devs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
+.dv-dev{display:grid;gap:2px;text-align:start;padding:8px 12px;border-radius:12px;border:1px solid var(--line,rgba(10,36,48,.18));background:var(--card-strong,#fff);color:inherit;font:inherit;cursor:pointer}
+.dv-dev span{font-size:13px;color:var(--ink-2,#55656d);font-variant-numeric:tabular-nums}
+.dv-dev i{font-style:normal;color:#a32020}
+.dv-dev.on{border-color:var(--brand-deep,#0b6e7a);box-shadow:0 0 0 2px rgba(11,110,122,.18)}
+.dv-box{padding:14px 16px;margin-top:12px;display:grid;gap:10px}
+.dv-fold{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:start}
+.dv-fold small{color:var(--ink-2,#55656d)}
+.dv-fold span{margin-inline-start:auto}
+.dv-prs,.dv-cands{display:grid;gap:8px}
+.dv-pr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(10,36,48,.03)}
+.dv-pr small{display:block;color:var(--ink-2,#55656d);line-height:1.6}
+.dv-pr.off{opacity:.55}
+.dv-cancel{margin-inline-start:auto}
+@media (max-width:700px){.dv-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.dv-pr{flex-wrap:wrap}}

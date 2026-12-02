@@ -1,0 +1,7 @@
+/* ישיבות פנימיות (0130) */
+.cal-e.k-imeet{border-right-style:double;border-right-width:4px;background:color-mix(in srgb,#7c5cbf 14%,var(--card,#fff))}
+.cal-leg .k-imeet i{background:#7c5cbf}
+.tmb .tmb-who .pill i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:5px}
+.tmb .tmb-l{display:grid;gap:6px;margin:6px 0 10px;font-size:14px}
+.tmb .cb-row select.sel{min-width:120px}
+.acts .tm-new{white-space:nowrap}

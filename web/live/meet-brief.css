@@ -1,0 +1,28 @@
+/* 0148 תדריך לפני פגישה (meet-brief.js). The box reuses .mr-dlg / .mr-box (meet-rec.css): white page, readable in day and night. */
+.mbf-box{max-width:760px;gap:10px}
+.mbf-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mbf-x{border:0;background:transparent;font-size:18px;cursor:pointer;color:#475569;padding:4px 8px;border-radius:8px}
+.mbf-x:hover{background:#f1f5f9}
+.mbf-b{display:grid;gap:10px;line-height:1.6}
+.mbf-meta,.mbf-fine{margin:0;color:#64748b;font-size:13px}
+.mbf-head{margin:0;font-weight:600;font-size:16px}
+.mbf-s h4{margin:0 0 4px;font-size:14px;color:#0d6b62}
+.mbf-s p{margin:0}
+.mbf-s ul{margin:0;padding-inline-start:20px;display:grid;gap:2px}
+.mbf-open{background:#ecfdf5;border-radius:10px;padding:10px 12px}
+.mbf-o{border-top:1px solid rgba(10,36,48,.08);padding:6px 0;display:grid;gap:2px}
+.mbf-o:first-of-type{border-top:0}
+.mbf-o small{color:#64748b}
+.mbf-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.mbf-nums>div{background:#f8fafc;border-radius:10px;padding:8px 10px;display:grid}
+.mbf-nums small,.mbf-nums span{color:#64748b;font-size:12px}
+.mbf-nums b{font-size:17px}
+.mbf-nums .neg b{color:#9b2c2c}
+.mbf-empty,.mbf-wait{margin:0;color:#334155}
+.mbf-spin{display:inline-block;width:14px;height:14px;margin-inline-end:8px;vertical-align:-2px;border:2px solid #cbd5e1;border-top-color:#0d6b62;border-radius:50%;animation:mbf-r 1s linear infinite}
+@keyframes mbf-r{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mbf-spin{animation:none}}
+@media print{html.mbf-printing body>*:not(#mbfDlg){display:none!important}
+  html.mbf-printing #mbfDlg{display:block!important;position:static;background:none;padding:0}
+  html.mbf-printing .mbf-box{box-shadow:none;max-height:none;overflow:visible}
+  html.mbf-printing .mr-acts,html.mbf-printing .mbf-x{display:none!important}}

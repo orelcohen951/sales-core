@@ -1,0 +1,14 @@
+/* managers delete data (mgr-del.js) */
+.md-x{border:0;background:none;cursor:pointer;font-size:13px;line-height:1;padding:4px 6px;border-radius:8px;opacity:.55;margin-inline-start:auto;flex:none}
+.md-x:hover,.md-x:focus-visible{opacity:1;background:rgba(220,38,38,.12)}
+.cn-h .md-x{margin-inline-start:6px}
+.cc-a.md-lead{color:#b42318}
+.cc-meet+.md-x{align-self:center}
+.md-ov{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.45);display:grid;place-items:center;padding:16px}
+.md-box{background:var(--card,#fff);color:inherit;max-width:420px;width:100%;border-radius:18px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:grid;gap:10px}
+.md-box h3{margin:0;font-size:18px}.md-box p{margin:0;line-height:1.5}.md-box small{opacity:.7}
+.md-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.md-ok{background:#b42318!important;color:#fff!important;border-color:#b42318!important}
+.md-list{display:grid;gap:8px}
+.md-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.06)}
+.md-row.back{opacity:.6}.md-t{flex:1;min-width:0;display:grid}.md-t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.md-t small{opacity:.7}

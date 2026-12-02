@@ -1,0 +1,10 @@
+/* personal "אופניים, רכב, מטוס" PDF dialog (fl-send.js) */
+.fsd-ov{position:fixed;inset:0;z-index:95;background:rgba(3,20,28,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.fsd-box{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#04161d;border-radius:20px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);direction:rtl}
+.fsd-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}.fsd-h h3{margin:0}
+.fsd-pv{background:#eef3f4;border-radius:14px;padding:10px;max-height:46vh;overflow:auto;text-align:center}
+.fsd-pv img{width:100%;height:auto;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.12);display:block}
+.fsd-via{display:grid;gap:8px;margin:12px 0}
+.fsd-mode,.fsd-msg{margin:10px 0 0}
+.nudge.fsd-warn{background:rgba(255,243,224,.95);border-color:rgba(214,140,30,.45)}
+.fsd-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.fsd-acts .btn[disabled]{opacity:.5;pointer-events:none}

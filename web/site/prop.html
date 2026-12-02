@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WWknHiA7SH9J8yf6j/yPV/iD2iY+1WKZ6Yptjs1tv7M='; object-src 'none'; frame-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: https://xinyjqjlkxhryzzclgze.supabase.co; media-src https://xinyjqjlkxhryzzclgze.supabase.co; connect-src https://xinyjqjlkxhryzzclgze.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a3d50">
+<title>נכס בשבילך | My Side</title>
+<link rel="icon" href="/icon-192.png">
+<style>
+  :root { --brand:#0a3d50; --accent:#e8b04b; --bg:#f4f7f8; --card:#fff; --ink:#14232b; --muted:#5d6f78; --good:#1c8a5a; --line:rgba(10,61,80,.12); }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui, -apple-system, "Segoe UI", Arial, sans-serif; line-height:1.55; }
+  header { background:var(--brand); color:#fff; padding:calc(16px + env(safe-area-inset-top)) 16px 30px; text-align:center; }
+  header .logo { font-weight:800; letter-spacing:1px; font-size:14px; opacity:.85; }
+  header h1 { margin:8px 0 2px; font-size:24px; line-height:1.3; }
+  header p { margin:0; opacity:.85; font-size:15px; }
+  main { max-width:760px; margin:-18px auto 0; padding:0 16px 40px; display:grid; gap:14px; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 2px 10px rgba(10,61,80,.08); padding:18px 16px; min-width:0; }
+  h2 { margin:0 0 10px; font-size:19px; }
+  .muted { color:var(--muted); font-size:14px; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; }
+  .fact { background:var(--bg); border-radius:12px; padding:10px 12px; }
+  .fact b { display:block; font-size:19px; color:var(--brand); }
+  .fact span { font-size:13px; color:var(--muted); }
+  video { width:100%; max-height:70vh; border-radius:12px; background:#000; display:block; }
+  .vid + .vid { margin-top:14px; }
+  .vid small { display:block; margin-bottom:4px; color:var(--muted); font-weight:600; }
+  .pics { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .pics img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; cursor:zoom-in; display:block; background:var(--bg); }
+  .yld { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+  .yld .fact b { color:var(--good); font-size:24px; }
+  dl { margin:0; display:grid; grid-template-columns:minmax(110px,max-content) 1fr; gap:6px 14px; }
+  dt { color:var(--muted); font-size:14px; } dd { margin:0; overflow-wrap:anywhere; }
+  ul { margin:4px 0 0; padding-inline-start:20px; }
+  a { color:var(--brand); }
+  .cta { display:block; text-align:center; background:var(--accent); color:#1d1606; text-decoration:none; font-weight:700; font-size:17px; border-radius:12px; padding:15px; }
+  .box { white-space:pre-wrap; }
+  .zoom { position:fixed; inset:0; background:rgba(0,0,0,.92); display:flex; align-items:center; justify-content:center; z-index:9; cursor:zoom-out; }
+  .zoom img { max-width:100%; max-height:100%; }
+  .center { text-align:center; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:8px 16px 30px; }
+</style>
+</head>
+<body>
+<header><div class="logo">MY SIDE</div><h1 id="t">רגע, טוענים את הנכס…</h1><p id="st"></p></header>
+<main id="m"></main>
+<footer id="ft"></footer>
+<script>
+(function () {
+  var API = "https://xinyjqjlkxhryzzclgze.supabase.co/rest/v1/rpc/y2_share_get";
+  var KEY = "sb_publishable_q42SRqjbhBt7NbapoxULoA_qqOPu7A0";
+  var OFFICE_WA = "https://wa.me/972537140592";
+  var M = document.getElementById("m");
+  var tok = new URLSearchParams(location.search).get("t") || "";
+
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) { if (k === "text") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function nis(v) { return v == null || !isFinite(+v) || +v <= 0 ? "" : "₪" + Math.round(+v).toLocaleString("he-IL"); }
+  function pct(v) { return v == null || !isFinite(+v) ? "" : (Math.round(+v * 1000) / 10).toFixed(1) + "%"; }
+  function dmy(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || "")); return m ? m[3] + "/" + m[2] + "/" + m[1] : ""; }
+  function fact(v, n) { return v ? el("div", { "class": "fact" }, [el("b", { text: String(v) }), el("span", { text: n })]) : null; }
+  function card(title, kids) { var c = el("div", { "class": "card" }, [title ? el("h2", { text: title }) : null].concat(kids)); M.appendChild(c); return c; }
+  function rows(pairs) {
+    var dl = el("dl"), n = 0;
+    pairs.forEach(function (p) { if (p[1] == null || p[1] === "") return; n++; dl.appendChild(el("dt", { text: p[0] })); dl.appendChild(el("dd", { text: String(p[1]) })); });
+    return n ? dl : null;
+  }
+  function fail(h, p) { document.getElementById("t").textContent = h; document.getElementById("st").textContent = ""; card("", [el("p", { "class": "center", text: p }), el("a", { "class": "cta", href: OFFICE_WA, target: "_blank", rel: "noopener noreferrer", text: "לכתוב לנו בוואטסאפ" })]); }
+  function safeUrl(u) { return /^https:\/\/xinyjqjlkxhryzzclgze\.supabase\.co\/storage\/v1\/object\/sign\//.test(String(u || "")) ? u : ""; }
+
+  function show(s) {
+    document.getElementById("t").textContent = s.title || "נכס";
+    document.getElementById("st").textContent = [s.kindName, [s.street, s.hood, s.city].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
+    document.title = (s.title || "נכס") + " | My Side";
+
+    card("", [el("div", { "class": "facts" }, [fact(nis(s.price), "מחיר מבוקש"), fact(s.rooms, "חדרים"), fact(s.sqm ? s.sqm + " מ״ר" : "", "שטח"), fact(s.floor, "קומה"), fact(s.cond, "מצב הנכס")])]);
+
+    var vids = (s.vids || []).filter(function (v) { return safeUrl(v.u); });
+    if (vids.length) card(vids.length > 1 ? "סרטונים" : "סרטון", vids.map(function (v) {
+      return el("div", { "class": "vid" }, [vids.length > 1 ? el("small", { text: v.n || "סרטון" }) : null, el("video", { src: v.u, controls: "", preload: "metadata", playsinline: "" })]);
+    }));
+
+    var pics = (s.pics || []).filter(function (p) { return safeUrl(p.u); });
+    if (pics.length) {
+      var g = el("div", { "class": "pics" });
+      pics.forEach(function (p, i) { var im = el("img", { src: p.u, alt: "תמונה " + (i + 1), loading: "lazy" }); im.addEventListener("click", function () { var z = el("div", { "class": "zoom" }, [el("img", { src: p.u, alt: "" })]); z.addEventListener("click", function () { z.remove(); }); document.body.appendChild(z); }); g.appendChild(im); });
+      card("תמונות", [g]);
+    }
+
+    var y = s.yield;
+    if (y && (y.gross || y.onAll || y.afterAll)) {
+      card("תשואה", [
+        el("div", { "class": "yld" }, [
+          fact(pct(y.gross), "ברוטו על המחיר" + (y.rentNow ? " · שכירות " + nis(y.rentNow) + " לחודש" : "")),
+          fact(pct(y.onAll), "על כל ההשקעה (" + nis(y.total) + ")"),
+          y.afterAll ? fact(pct(y.afterAll), "אחרי שיפוץ · שכירות צפויה " + nis(y.after) + " לחודש") : null
+        ]),
+        el("p", { "class": "muted", text: "כל ההשקעה = מחיר + כ-" + Math.round((y.costsPct || 0.1) * 100) + "% מס רכישה ועלויות עסקה" + (y.reno ? " + שיפוץ " + nis(y.reno) : "") + ". תשואה ברוטו, לפני ארנונה, ועד בית, ביטוח ותחזוקה. הערכה בלבד, נעבור עליה יחד." })
+      ]);
+    }
+
+    var d = [["מצב הנכס", s.cond], ["פירוט", s.condNote]];
+    if (s.reno) { d.push(["שיפוץ צפוי", s.reno.desc]); d.push(["עלות שיפוץ משוערת", nis(s.reno.cost)]); d.push(["משך שיפוץ משוער", s.reno.weeks ? s.reno.weeks + " שבועות" : ""]); }
+    d.push(["שכירות צפויה", nis(s.rent) ? nis(s.rent) + " לחודש" : ""]);
+    d.push(["ארנונה", nis(s.arnona) ? nis(s.arnona) + " " + (s.arnonaPer || "") : ""]);
+    var r = rows(d); if (r) card("מצב ושיפוץ", [r]);
+
+    if (s.div) {
+      var u = (s.div.u || []).map(function (x, i) { return ["יחידה " + (i + 1), [nis(x.rent) ? nis(x.rent) + " לחודש" : "", x.desc].filter(Boolean).join(" · ")]; });
+      u.push(["שכירות צפויה אחרי שיפוץ", nis(s.div.rentAfter) ? nis(s.div.rentAfter) + " לחודש" : ""]);
+      u.push(["הערכת שיפוץ של חברת הניהול", nis(s.div.mgrCost)]);
+      u.push(["מה כולל השיפוץ", s.div.mgrNote]);
+      var dr = rows(u); if (dr) card("דירה מחולקת · " + (s.div.units || "") + " יחידות", [dr]);
+    }
+
+    if (s.pb) {
+      var a = s.pb.add || {}, add = [a.sqm ? a.sqm + " מ״ר" : "", a.balcony ? "מרפסת " + a.balcony + " מ״ר" : "", a.parking ? a.parking + " חניה" : "", a.storage === "yes" ? "מחסן" : "", a.note || ""].filter(Boolean).join(" · ");
+      var pr = rows([["מתחם", s.pb.compound], ["סטטוס תכנוני", s.pb.plan], ["פירוט", s.pb.planNote], ["אחוז חתימות", s.pb.signed != null ? s.pb.signed + "%" : ""], ["יזם", s.pb.dev], ["תוספות צפויות", add], ["המידע עודכן", dmy(s.pb.updated)]]);
+      var links = (s.pb.links || []).filter(function (l) { return /^https?:\/\//.test(l.url || ""); });
+      var ul = links.length ? el("ul", null, links.map(function (l) { return el("li", null, [el("a", { href: l.url, target: "_blank", rel: "noopener noreferrer", text: l.note || l.url })]); })) : null;
+      if (pr || ul) card("פינוי בינוי", [pr, ul ? el("p", { "class": "muted", text: "מידע תכנוני עדכני:" }) : null, ul]);
+    }
+
+    var more = rows([["יתרונות", s.pros], ["חסרונות", s.cons], ["על האזור", s.area]]);
+    if (more) card("עוד על הנכס", [more]);
+
+    var hi = "היי, ראיתי את הנכס " + (s.title || "") + " ואשמח לתאם סיור";
+    card("", [el("p", { "class": "center", text: (s.agent ? s.agent.split(" ")[0] + " מ-My Side" : "צוות My Side") + " כאן לכל שאלה. מתאים לכם? נקבע סיור." }),
+      el("a", { "class": "cta", href: OFFICE_WA + "?text=" + encodeURIComponent(hi), target: "_blank", rel: "noopener noreferrer", text: "לתאם סיור בוואטסאפ" })]);
+    document.getElementById("ft").textContent = s.expires ? "הקישור אישי ובתוקף עד " + dmy(s.expires) + ". הנתונים לפי מה שידוע לנו היום ועשויים להשתנות." : "";
+  }
+
+  if (!/^[A-Za-z0-9_-]{20,40}$/.test(tok)) { fail("הקישור לא תקין", "אולי הקישור נחתך בהעתקה. כתבו לנו ונשלח אותו שוב."); return; }
+  fetch(API, { method: "POST", headers: { "content-type": "application/json", apikey: KEY }, body: JSON.stringify({ p_token: tok }) })
+    .then(function (r) { return r.json(); })
+    .then(function (s) {
+      if (!s || s.error === "not_found" || s.code) fail("הקישור לא תקין", "אולי הקישור נחתך בהעתקה. כתבו לנו ונשלח אותו שוב.");
+      else if (s.error === "expired") fail("תוקף הקישור עבר", "כתבו לנו ונשלח לכם קישור מעודכן, עם המצב של היום.");
+      else show(s);
+    }, function () { fail("לא הצלחנו לטעון", "בדקו את החיבור לאינטרנט ונסו שוב, או כתבו לנו."); });
+})();
+</script>
+</body>
+</html>

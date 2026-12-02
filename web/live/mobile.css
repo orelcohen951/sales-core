@@ -1,0 +1,102 @@
+/* Mobile (phone held upright) layout layer for the live app.
+   Layout only: no texts, fields, screens or flows change. Applies below 560px, the demo's own phone breakpoint
+   (where the bottom tab bar appears). Loaded after the demo's CSS, so it only overrides spacing and arrangement. */
+/* iPhone home-screen app: the status bar (clock, battery) sits over the top of the page (viewport-fit=cover +
+   black-translucent), and the demo paints a dark strip there. Start the page below it, so the header (logo, buttons)
+   is never hidden under the clock. --sat = the status bar height (0 in a normal browser tab). */
+:root{--sat:env(safe-area-inset-top,0px)}
+.app{padding-top:calc(18px + var(--sat))}
+@media (max-width:980px){.app{padding-top:calc(12px + var(--sat))}}
+@media (max-width:560px){
+  html{-webkit-text-size-adjust:100%}
+  body{overscroll-behavior-y:none}
+  /* bottom tab bar: on iPhone Safari it jumped to the middle of the screen while scrolling (Orel 30/11 recording).
+     The page scrolled a 100%-high body, and the bar had a live blur: both make iOS repaint the fixed bar late.
+     Let the page grow naturally and give the bar its own solid, GPU-pinned layer. Looks the same. */
+  html,body{height:auto}
+  body{min-height:100%;min-height:100dvh}
+  .app{min-height:100dvh}
+  .bnav{background:rgb(6,30,40);backdrop-filter:none;-webkit-backdrop-filter:none;
+    -webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+  /* grid rows used to stretch on short screens and leave a gap above the content */
+  .app{align-content:start;padding:calc(8px + var(--sat)) 10px calc(84px + env(safe-area-inset-bottom,0px));gap:8px}
+
+  /* compact header: logo and the 4 round buttons share one row, search below */
+  .side{padding:6px 10px;min-height:52px;border-radius:18px}
+  .brand img{width:84px}
+  .top{gap:8px}
+  .top-actions{position:absolute;z-index:3;top:calc(8px + 7px + var(--sat));left:20px;margin:0!important;gap:6px}
+  .top-actions .ibtn,.top-actions .avatar{width:38px;height:38px;min-width:38px}
+  .top .search{min-height:44px}
+
+  /* "עוד" menu: the header's blur made the menu open above the screen; drop it while the menu is open */
+  body.nav-open .side{backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible}
+  body.nav-open .side .nav{background:rgb(6,34,45)!important;box-shadow:0 20px 60px -10px rgba(0,0,0,.7)}
+
+  /* more room for content: lighter outer padding */
+  .sheet{padding:14px 12px;border-radius:18px}
+  .card{padding:16px 14px;border-radius:18px}
+  .head{gap:10px}
+  .head .acts{flex-wrap:wrap}
+
+  /* iOS zooms into any field under 16px; keep fields at 16px so the page never jumps */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+
+  /* stage filter: one swipeable row instead of a wrapped dark block */
+  .pills{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%;border-radius:999px;scroll-snap-type:x proximity}
+  .pills::-webkit-scrollbar{display:none}
+  .pills button{flex:none;white-space:nowrap;scroll-snap-align:start;min-height:34px}
+  .toolbar{gap:8px}
+  /* toggle groups (e.g. the people row in מדדי צוות): one swipeable row, readable on the dark glass */
+  .seg{background:rgba(255,255,255,.55)}
+  .seg button:not(.on){color:#0a2430}
+  .seg[style*="flex-wrap:wrap"]{display:flex;flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .seg[style*="flex-wrap:wrap"]::-webkit-scrollbar{display:none}
+  .seg[style*="flex-wrap:wrap"] button{flex:none;white-space:nowrap}
+  .k-grid>*,.k-main{min-width:0}
+  .toolbar .field,.toolbar .sel{width:100%;max-width:none}
+
+  /* wide tables become one card per row (labels come from the table header), set by mobile.js */
+  .tbl-wrap.m-cards{overflow:visible;background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0}
+  .m-cards table,.m-cards tbody,.m-cards tr,.m-cards td{display:block;width:auto!important;min-width:0!important}
+  .m-cards thead{display:none}
+  .m-cards tr{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;background:#e9f6f7!important;border:1px solid rgba(255,255,255,.8);border-radius:16px;padding:10px 14px;margin:0 0 10px;box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
+  .m-cards td.m-wide{grid-column:1/-1}
+  .m-cards td{padding:5px 0!important;border:0!important;text-align:start!important;white-space:normal!important}
+  .m-cards td:empty{display:none}
+  .m-cards td[data-th]::before{content:attr(data-th);display:block;font-size:11.5px;color:#6f8a92;margin-bottom:2px}
+  .m-cards td:first-child{grid-column:1/-1;padding-bottom:8px!important;border-bottom:1px solid rgba(10,36,48,.07)!important;margin-bottom:4px}
+  .m-cards td select{max-width:100%}
+  .m-cards td.td-card .mini-open,.m-cards td:last-child>.mini-open{display:inline-flex;min-height:36px;align-items:center}
+  /* narrower tables keep scrolling sideways, with the first column pinned */
+  .tbl-wrap:not(.m-cards){-webkit-overflow-scrolling:touch}
+  .tbl-wrap.m-pin th:first-child,.tbl-wrap.m-pin td:first-child{position:sticky;right:0;z-index:1;background:rgba(232,245,247,.97)}
+
+  /* questionnaire editor: question row fits the screen */
+  .qe-h{flex-wrap:wrap;gap:6px}
+  .qe-h .qe-q{flex:1 1 180px;min-width:0}
+  .qe-b{gap:4px}
+  .qe-b .ibtn{width:34px;height:34px;min-width:34px}
+
+  /* side panels (client card etc.) cover the tab bar, so their bottom is never hidden */
+  .drawer{z-index:42;width:100%;padding-top:var(--sat)}
+  /* messages appear above the tab bar, not on it */
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  /* windows: fit the screen and scroll inside */
+  .modal,.pj-qov{padding-top:calc(16px + var(--sat))}
+  .pj-pres{padding-top:var(--sat)}
+  .notif-pop{top:calc(64px + var(--sat));left:10px;max-height:calc(100dvh - 160px - var(--sat))}
+  .modal>*{max-height:calc(100dvh - 32px - var(--sat));overflow-y:auto}
+
+  /* comfortable tap targets */
+  .btn{min-height:40px}
+  .btn.sm{min-height:34px}
+  .mini-open{min-height:32px}
+}
+
+/* side menu in titled groups (nav-groups.js) */
+.nav-grp{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 10px 6px;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--on-dark-2)}
+.nav-grp:hover{color:#fff}
+.nav-grp:focus-visible{outline:2px solid rgba(255,255,255,.5);border-radius:8px}
+.nav-chev{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin-inline-end:4px}
+.nav-grp:not(.open) .nav-chev{transform:rotate(135deg)}

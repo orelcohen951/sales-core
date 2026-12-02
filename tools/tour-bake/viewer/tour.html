@@ -1,0 +1,181 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>סיור דירה ריאליסטי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1416;--glass:rgba(255,255,255,.88);--ink:#17323a;--muted:#5d7176;--accent:#5fcebf;--accent-ink:#0d3b35;--chip:rgba(20,30,33,.72);--chip-ink:#f2f6f6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass:rgba(28,36,39,.88);--ink:#e8f0f0;--muted:#a6b6b8;--accent-ink:#06231f}}
+:root[data-theme="dark"]{--glass:rgba(28,36,39,.88);--ink:#e8f0f0;--muted:#a6b6b8;--accent-ink:#06231f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);font-family:Heebo,system-ui,sans-serif;overflow:hidden;color:var(--ink)}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+.bar{position:fixed;top:calc(14px + env(safe-area-inset-top, 0px));left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.18);z-index:5;max-width:calc(100% - 32px)}
+.bar button{border:0;background:transparent;color:var(--ink);font:500 14px Heebo,sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.bar button.on{background:var(--accent);color:var(--accent-ink)}
+.room{position:fixed;top:calc(68px + env(safe-area-inset-top, 0px));left:50%;transform:translateX(-50%);background:var(--chip);color:var(--chip-ink);font:500 13px Heebo,sans-serif;padding:6px 14px;border-radius:999px;z-index:5;opacity:0;transition:opacity .4s}
+.room.show{opacity:1}
+.hint{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom, 0px));right:16px;left:16px;margin:auto;width:max-content;max-width:calc(100% - 32px);background:var(--chip);color:var(--chip-ink);font:13px Heebo,sans-serif;padding:8px 14px;border-radius:12px;z-index:5;text-align:center}
+.badge{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom, 0px));left:max(16px, env(safe-area-inset-left, 0px));background:var(--chip);color:var(--chip-ink);font:12px Heebo,sans-serif;padding:6px 10px;border-radius:10px;z-index:5}
+.load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0f1416;color:#e8f0f0;z-index:10;font:500 15px Heebo,sans-serif;transition:opacity .6s}
+.load .track{width:220px;height:4px;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden}
+.load .fill{height:100%;width:0;background:#5fcebf;transition:width .2s}
+.load.done{opacity:0;pointer-events:none}
+.fade{position:fixed;inset:0;background:#f4f1ec;opacity:0;pointer-events:none;z-index:4}
+@media (max-width:560px){.bar button{padding:8px 11px;font-size:13px}.badge{display:none}.hint{bottom:12px;font-size:12px}}
+</style>
+<div dir="rtl" lang="he">
+<canvas id="c"></canvas>
+<div class="bar" role="toolbar">
+  <button data-m="walk" class="on">הליכה חופשית</button>
+  <button data-m="tour">סיור אוטומטי</button>
+  <button data-m="doll">מבט על</button>
+</div>
+<div class="room" id="room"></div>
+<div class="hint" id="hint">גוררים כדי להסתכל · לוחצים על הרצפה כדי ללכת · במחשב גם חיצים / WASD</div>
+<div class="badge">דירת דוגמה · נבנתה אוטומטית מהתוכנית · תאורה אפויה ב-Blender</div>
+<div class="fade" id="fade"></div>
+<div class="load" id="load"><div>טוען את הדירה…</div><div class="track"><div class="fill" id="fill"></div></div></div>
+
+</div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const META = await (await fetch('meta.json')).json();
+const CFG = {glb:'apartment-glb.wasm', lm:{Arch:'lm_arch.webp', Ceiling:'lm_ceil.webp', Furn:'lm_furn.webp'}, sky:'sky.jpg', lmScale:4.0, exposure:1.0, eye:1.6};
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.AgXToneMapping;
+renderer.toneMappingExposure = CFG.exposure;
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(70, 1, 0.05, 2000);
+const fill = document.getElementById('fill');
+const mgr = new THREE.LoadingManager();
+mgr.onProgress = (u, a, b) => fill.style.width = Math.round(a / b * 100) + '%';
+
+// ---------- rooms (plan coords: x right, z = plan y)
+const ROOMS = META.rooms.map(r => [r.n, r.x, r.y, r.w, r.h]);
+const [BX0, BZ0, BX1, BZ1] = META.bounds, BCX = (BX0 + BX1) / 2, BCZ = (BZ0 + BZ1) / 2, BSPAN = Math.max(BX1 - BX0, BZ1 - BZ0);
+const roomAt = (x, z) => { const r = ROOMS.find(r => x >= r[1] && x <= r[1] + r[3] && z >= r[2] && z <= r[2] + r[4]); return r ? r[0] : ''; };
+const inside = (x, z) => roomAt(x, z) !== '' && x > BX0 + 0.15 && x < BX1 - 0.15 && z > BZ0 + 0.15 && z < BZ1 - 0.15;
+
+// ---------- load
+const tl = new THREE.TextureLoader(mgr);
+const sky = tl.load(CFG.sky, t => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; scene.background = t;
+  const pm = new THREE.PMREMGenerator(renderer); envTex = pm.fromEquirectangular(t).texture; applyEnv(); });
+let envTex = null; const lmMats = [];
+function applyEnv(){ lmMats.forEach(m => { m.envMap = envTex; m.needsUpdate = true; }); }
+const lms = {}; for (const k in CFG.lm) { lms[k] = tl.load(CFG.lm[k], t => { t.flipY = false; t.channel = 1; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; }); lms[k].flipY = false; lms[k].channel = 1; lms[k].colorSpace = THREE.SRGBColorSpace; }
+const matcap = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(54, 40, 4, 64, 64, 70); gr.addColorStop(0, '#ffffff'); gr.addColorStop(.6, '#cfcfcf'); gr.addColorStop(1, '#7d7d7d');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+
+const walkTargets = []; const ceilObjs = []; const ctxObjs = []; const blockers = [];
+const gl = new GLTFLoader(mgr); gl.setMeshoptDecoder(MeshoptDecoder);
+gl.load(CFG.glb, g => {
+  g.scene.traverse(o => {
+    if (!o.isMesh) return;
+    let p = o, group = ''; while (p) { if (['Arch','Ceiling','Furn','Glass','Context'].includes(p.name)) { group = p.name; break; } p = p.parent; }
+    if (lms[group]) {
+      const m = o.material.clone(); m.lightMap = lms[group]; m.lightMapIntensity = Math.PI * CFG.lmScale;
+      m.envMapIntensity = m.name.match(/Marble|Glass|Steel|Mirror|Black_Glass/) ? 0.6 : 0.12; m.envMap = envTex;
+      if (m.emissive && m.emissiveIntensity > 0 && m.name.startsWith('Lamp')) m.emissiveIntensity = 1.6;
+      o.material = m; lmMats.push(m);
+      if (group === 'Ceiling') ceilObjs.push(o);
+      if (group === 'Arch') { walkTargets.push(o); blockers.push(o); }
+      if (group === 'Furn') blockers.push(o);
+    } else if (group === 'Glass') {
+      o.material = new THREE.MeshPhysicalMaterial({color:0xffffff, metalness:0, roughness:0.02, transparent:true, opacity:0.1, envMapIntensity:1.2, depthWrite:false});
+      lmMats.push(o.material); o.renderOrder = 2;
+    } else if (group === 'Context') {
+      const c = o.material.color ? o.material.color.clone() : new THREE.Color(0.7, 0.7, 0.7);
+      o.material = new THREE.MeshMatcapMaterial({color:c.multiplyScalar(1.05), matcap}); ctxObjs.push(o);
+    }
+  });
+  scene.add(g.scene); applyEnv();
+  document.getElementById('load').classList.add('done');
+  setMode('walk'); window.__ready = true;
+}, undefined, e => { document.querySelector('#load div').textContent = 'שגיאה בטעינה'; console.error(e); });
+
+// ---------- controls
+const lookYaw = (x, z, lx, lz) => Math.atan2(-(lx - x), -(lz - z));
+let mode = 'walk', yaw = lookYaw(META.start[0], META.start[1], META.look[0], META.look[1]), pitch = -0.05; const pos = new THREE.Vector3(META.start[0], CFG.eye, META.start[1]);
+const orbit = new OrbitControls(cam, canvas); orbit.enabled = false; orbit.enableDamping = true; orbit.target.set(BCX, 0, BCZ);
+orbit.maxPolarAngle = Math.PI * 0.42; orbit.minDistance = 6; orbit.maxDistance = 30;
+let walkTo = null, tourT = 0;
+const keys = {}; addEventListener('keydown', e => keys[e.key.toLowerCase()] = true); addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
+let drag = null;
+canvas.addEventListener('pointerdown', e => { if (mode !== 'walk') { if (mode === 'tour') setMode('walk'); else return; } drag = {x:e.clientX, y:e.clientY, yaw, pitch, moved:0}; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => { if (!drag || mode !== 'walk') return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
+  yaw = drag.yaw + dx * 0.0042; pitch = THREE.MathUtils.clamp(drag.pitch + dy * 0.0035, -1.1, 1.1); });
+canvas.addEventListener('pointerup', e => { if (drag && drag.moved < 6 && mode === 'walk') clickWalk(e); drag = null; });
+const ray = new THREE.Raycaster();
+function clickWalk(e) {
+  const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), cam);
+  const h = ray.intersectObjects(walkTargets, false).find(h => h.point.y < 0.2);
+  if (h && inside(h.point.x, h.point.z)) walkTo = new THREE.Vector3(h.point.x, CFG.eye, h.point.z);
+}
+function blocked(from, dir, dist) { ray.set(new THREE.Vector3(from.x, 0.6, from.z), dir); ray.far = dist + 0.25; const h = ray.intersectObjects(blockers, false); return h.length > 0; }
+
+const TOUR = META.tour;
+// auto tour: one photo viewpoint per room; slow pan at each stop, soft fade between stops
+// (the camera never travels, so it never passes through a wall or a door jamb)
+const STOPS = (META.stops || []).map(s => [...s.p, s.pan ?? 0.3]);
+const STOP_SEC = 6.5, FADE_SEC = 0.7, TOUR_SEC = Math.max(1, STOPS.length) * STOP_SEC;
+const fadeEl = document.getElementById('fade');
+
+const hint = document.getElementById('hint'), roomEl = document.getElementById('room');
+const HINTS = {walk:'גוררים כדי להסתכל · לוחצים על הרצפה כדי ללכת · במחשב גם חיצים / WASD', tour:'סיור אוטומטי בכל הדירה · נגיעה במסך עוצרת אותו', doll:'גוררים כדי לסובב · צובטים או גוללים כדי להתקרב'};
+function setMode(m) {
+  mode = m; document.querySelectorAll('.bar button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); hint.textContent = HINTS[m];
+  ceilObjs.forEach(o => o.visible = m !== 'doll'); ctxObjs.forEach(o => o.visible = m !== 'doll');
+  scene.background = m === 'doll' ? new THREE.Color(0xe9eeee) : (sky.image ? sky : null); orbit.enabled = m === 'doll'; walkTo = null;
+  if (m === 'doll') { cam.position.set(BCX, BSPAN * 1.25, BCZ + BSPAN * 1.15); orbit.target.set(BCX, 0, BCZ); orbit.update(); }
+  if (m === 'tour') tourT = 0; else fadeEl.style.opacity = '0';
+  if (m === 'walk' && cam.position.y > 3) { pos.set(META.start[0], CFG.eye, META.start[1]); yaw = lookYaw(META.start[0], META.start[1], META.look[0], META.look[1]); pitch = -0.05; }
+}
+document.querySelectorAll('.bar button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+window.__setMode = setMode; window.__setView = (x, z, yw, pt) => { pos.set(x, CFG.eye, z); yaw = yw; pitch = pt; mode = 'walk'; };
+window.__setTour = t => { setMode('tour'); tourT = t; };
+
+let lastRoom = '', roomTimer = 0;
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 80 : 68; cam.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (mode === 'walk') {
+    const fwd = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+    const mv = new THREE.Vector3();
+    if (keys['w'] || keys['arrowup']) mv.add(fwd); if (keys['s'] || keys['arrowdown']) mv.sub(fwd);
+    if (keys['d']) mv.add(right); if (keys['a']) mv.sub(right);
+    if (keys['arrowleft']) yaw += dt * 1.6; if (keys['arrowright']) yaw -= dt * 1.6;
+    if (mv.lengthSq()) { walkTo = null; mv.normalize(); const st = 1.6 * dt; if (!blocked(pos, mv, st)) { const n = pos.clone().addScaledVector(mv, st); if (inside(n.x, n.z)) pos.copy(n); } }
+    if (walkTo) { const d = walkTo.clone().sub(pos); const L = d.length(); if (L < 0.05) walkTo = null; else pos.addScaledVector(d, Math.min(1, dt * 2.4)); }
+    cam.position.copy(pos); cam.rotation.set(pitch, yaw, 0, 'YXZ');
+  } else if (mode === 'tour') {
+    tourT = Math.min(1, tourT + dt / TOUR_SEC);
+    const f = tourT * STOPS.length, k = Math.min(STOPS.length - 1, Math.floor(f)), u = f - k, st = STOPS[k];
+    if (st) {
+      const base = lookYaw(st[0], st[1], st[2], st[3]), pan = st[4] * Math.sin((u - 0.5) * Math.PI);
+      pos.set(st[0], CFG.eye, st[1]); yaw = base + pan; pitch = -0.08;
+      cam.position.copy(pos); cam.rotation.set(pitch, yaw, 0, 'YXZ');
+      const fu = FADE_SEC / STOP_SEC, edge = Math.min(k === 0 ? 1 : u / fu, (k === STOPS.length - 1) ? 1 : (1 - u) / fu);
+      fadeEl.style.opacity = String(Math.max(0, 1 - Math.min(1, edge)));
+    }
+    if (tourT >= 1) { fadeEl.style.opacity = '0'; setMode('walk'); }
+  } else orbit.update();
+  const rn = mode === 'doll' ? '' : roomAt(cam.position.x, cam.position.z);
+  if (rn !== lastRoom) { lastRoom = rn; roomEl.textContent = rn; roomEl.classList.toggle('show', !!rn); }
+  renderer.render(scene, cam);
+});
+</script>
