@@ -1,0 +1,81 @@
+{
+  "slug": "example-clinic",
+  "business": {
+    "name": "קליניקת דוגמה",
+    "short_name": "קליניקה",
+    "logo_url": null,
+    "colors": { "primary": "#0F766E", "accent": "#14B8A6", "bg": "#F5F7F7" },
+    "locale": "he",
+    "timezone": "Asia/Jerusalem",
+    "currency": "ILS",
+    "vat_percent": 18,
+    "email_from_name": "קליניקת דוגמה",
+    "email_from_address": "hello@example.com"
+  },
+  "security": { "require_mfa": true, "search_opens_card": true },
+  "features": { "booking": true, "deals": true, "targets": true, "whatsapp": false, "automations": false },
+  "booking": { "slot_minutes": 30, "days_ahead": 45, "min_notice_hours": 2, "work_days": [0, 1, 2, 3, 4], "day_start": "09:00", "day_end": "19:00" },
+  "roles": [
+    { "key": "admin", "label": "מנהל מערכת", "permissions": [] },
+    { "key": "manager", "label": "מנהלת", "permissions": ["see_all", "edit_all", "assign", "approve_delete", "see_finance", "book_for_others", "see_reports", "export"] },
+    { "key": "reception", "label": "מזכירות", "permissions": ["see_all", "assign", "book_for_others"], "receives_leads": true },
+    { "key": "consultant", "label": "יועצת", "permissions": [], "receives_leads": true }
+  ],
+  "stages": [
+    { "key": "new", "label": "פנייה חדשה", "color": "#3B82F6", "max_days": 1 },
+    { "key": "no_answer", "label": "אין מענה", "color": "#F59E0B", "max_days": 3 },
+    { "key": "booked", "label": "נקבע ייעוץ", "color": "#8B5CF6" },
+    { "key": "consulted", "label": "היה ייעוץ", "color": "#06B6D4", "max_days": 7 },
+    { "key": "won", "label": "התחיל טיפול", "kind": "won", "color": "#10B981" },
+    { "key": "lost", "label": "לא רלוונטי", "kind": "lost", "color": "#94A3B8" }
+  ],
+  "lost_reasons": [
+    { "key": "price", "label": "מחיר" },
+    { "key": "no_answer", "label": "לא עונה" },
+    { "key": "elsewhere", "label": "הלך למקום אחר" },
+    { "key": "not_fit", "label": "לא מתאים לטיפול" }
+  ],
+  "sources": [
+    { "key": "facebook", "label": "פייסבוק" },
+    { "key": "instagram", "label": "אינסטגרם" },
+    { "key": "google", "label": "גוגל" },
+    { "key": "referral", "label": "המלצה" },
+    { "key": "booking", "label": "קביעה עצמית" }
+  ],
+  "products": [
+    { "key": "consult", "label": "ייעוץ", "price": 250 },
+    { "key": "package_5", "label": "חבילת 5 טיפולים", "price": 3500 }
+  ],
+  "custom_fields": [
+    { "key": "treatment", "label": "טיפול מבוקש", "type": "select", "options": ["לייזר", "פנים", "גוף"], "show_in_list": true },
+    { "key": "age", "label": "גיל", "type": "number" },
+    { "key": "health_ok", "label": "מילאה הצהרת בריאות", "type": "bool", "required_from_stage": "won" }
+  ],
+  "admin": { "full_name": "מנהל ראשי", "email": "admin@example.com" },
+  "users": [
+    { "full_name": "מנהלת דוגמה", "email": "manager@example.com", "role": "manager" },
+    { "full_name": "מזכירה דוגמה", "email": "reception@example.com", "role": "reception" },
+    { "full_name": "יועצת א", "email": "c1@example.com", "role": "consultant" },
+    { "full_name": "יועצת ב", "email": "c2@example.com", "role": "consultant" }
+  ],
+  "routing": [
+    { "source": "referral", "role": "reception" },
+    { "role": "consultant" }
+  ],
+  "templates": [
+    { "key": "welcome", "channel": "whatsapp", "label": "ברוכים הבאים", "body": "היי {{first_name}}, קיבלנו את הפנייה שלך ל{{business}}. נחזור אלייך היום." },
+    { "key": "reminder", "channel": "whatsapp", "label": "תזכורת לפגישה", "body": "תזכורת: נפגשים {{meeting_day}} בשעה {{meeting_time}}." }
+  ],
+  "automations": [
+    { "key": "welcome_new", "label": "הודעה לפנייה חדשה", "trigger": "lead_created", "template": "welcome", "delay_minutes": 0 },
+    { "key": "remind_day_before", "label": "תזכורת יום לפני", "trigger": "meeting_reminder", "template": "reminder", "delay_minutes": 1440 }
+  ],
+  "integrations": [
+    { "key": "whatsapp", "provider": "meta_cloud", "config": { "phone_number_id": "" } },
+    { "key": "email", "provider": "resend", "config": {} }
+  ],
+  "targets": [
+    { "month": "2026-12", "metric": "won", "value": 20 },
+    { "month": "2026-12", "metric": "meetings_held", "value": 60 }
+  ]
+}

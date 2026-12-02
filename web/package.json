@@ -1,0 +1,15 @@
+{
+  "name": "sales-core-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "demo": "node build.mjs --demo ../businesses/example-clinic.json --out dist/demo"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

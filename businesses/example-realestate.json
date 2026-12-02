@@ -1,0 +1,67 @@
+{
+  "slug": "example-realestate",
+  "business": {
+    "name": "ליווי משקיעים דוגמה",
+    "short_name": "נדל\"ן",
+    "colors": { "primary": "#0B2545", "accent": "#C9A227", "bg": "#F4F6FA" },
+    "locale": "he",
+    "email_from_address": "office@example.com"
+  },
+  "features": { "booking": true, "deals": true, "targets": true },
+  "roles": [
+    { "key": "admin", "label": "מנהל מערכת", "permissions": [] },
+    { "key": "manager", "label": "מנהל מכירות", "permissions": ["see_all", "edit_all", "assign", "approve_delete", "see_finance", "book_for_others", "see_reports", "export"] },
+    { "key": "coordinator", "label": "מתאמת פגישות", "permissions": ["book_for_others"], "receives_leads": true },
+    { "key": "sales", "label": "איש מכירות", "permissions": [] },
+    { "key": "closer", "label": "סגירות", "permissions": ["see_finance"] },
+    { "key": "finance", "label": "גבייה", "permissions": ["see_finance"] },
+    { "key": "office", "label": "מנהלת משרד", "permissions": ["see_all"] }
+  ],
+  "stages": [
+    { "key": "new", "label": "ליד חדש", "color": "#3B82F6", "max_days": 1 },
+    { "key": "no_answer", "label": "אין מענה", "color": "#F59E0B" },
+    { "key": "followup", "label": "פולואפ", "color": "#A855F7" },
+    { "key": "meeting_set", "label": "נקבעה פגישה", "color": "#6366F1" },
+    { "key": "meeting_held", "label": "התקיימה פגישה", "color": "#06B6D4" },
+    { "key": "signed", "label": "חתם על ליווי", "color": "#22C55E" },
+    { "key": "searching", "label": "בחיפוש נכס", "color": "#14B8A6" },
+    { "key": "deal_closed", "label": "נסגרה עסקה", "kind": "won", "color": "#10B981" },
+    { "key": "lost", "label": "לא רלוונטי", "kind": "lost", "color": "#94A3B8" }
+  ],
+  "lost_reasons": [
+    { "key": "no_budget", "label": "אין הון עצמי" },
+    { "key": "not_now", "label": "לא בזמן הנכון" },
+    { "key": "competitor", "label": "הלך למתחרה" },
+    { "key": "unreachable", "label": "לא זמין" }
+  ],
+  "sources": [
+    { "key": "facebook", "label": "פייסבוק" },
+    { "key": "podcast", "label": "תוכן / פודקאסט" },
+    { "key": "referral", "label": "המלצה" },
+    { "key": "booking", "label": "קביעה עצמית" }
+  ],
+  "products": [
+    { "key": "deposit", "label": "מקדמה", "price": 5000 },
+    { "key": "support", "label": "ליווי מלא", "price": 30000 },
+    { "key": "fp_meeting", "label": "פגישת תכנון פיננסי", "price": 3000 }
+  ],
+  "custom_fields": [
+    { "key": "track", "label": "מסלול", "type": "select", "options": ["דירה חדשה", "יד שנייה"], "show_in_list": true, "section": "השקעה" },
+    { "key": "equity", "label": "הון עצמי", "type": "number", "required_from_stage": "meeting_held", "section": "השקעה" },
+    { "key": "areas", "label": "אזורים", "type": "multiselect", "options": ["צפון", "מרכז", "דרום"], "section": "השקעה" },
+    { "key": "property_address", "label": "כתובת הנכס", "type": "text", "required_from_stage": "deal_closed", "section": "נכס" }
+  ],
+  "admin": { "full_name": "מנהל ראשי", "email": "admin@example.com" },
+  "users": [
+    { "full_name": "מתאמת דוגמה", "email": "coord@example.com", "role": "coordinator" },
+    { "full_name": "איש מכירות דוגמה", "email": "sales@example.com", "role": "sales" }
+  ],
+  "routing": [ { "role": "coordinator" } ],
+  "templates": [
+    { "key": "welcome", "channel": "whatsapp", "label": "ברוכים הבאים", "body": "היי {{first_name}}, תודה שפנית ל{{business}}. נציג יחזור אליך בקרוב." }
+  ],
+  "automations": [
+    { "key": "welcome_new", "trigger": "lead_created", "template": "welcome" }
+  ],
+  "integrations": [ { "key": "whatsapp", "provider": "meta_cloud" } ]
+}
