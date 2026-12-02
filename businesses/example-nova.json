@@ -1,0 +1,71 @@
+{
+  "slug": "example-nova",
+  "brand": {
+    "name": "Nova",
+    "name_he": "נובה",
+    "latin_upper": "NOVA",
+    "logo_data_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MjAiIGhlaWdodD0iMTk0IiB2aWV3Qm94PSIwIDAgNDIwIDE5NCI+PHJlY3Qgd2lkdGg9IjQyMCIgaGVpZ2h0PSIxOTQiIHJ4PSIyOCIgZmlsbD0iIzBmNWE3MCIvPjx0ZXh0IHg9IjIxMCIgeT0iMTE4IiBmb250LWZhbWlseT0iUnViaWssQXJpYWwiIGZvbnQtc2l6ZT0iNjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk5PVkE8L3RleHQ+PC9zdmc+"
+  },
+  "people": {
+    "orel": {
+      "name": "דניאל אברמוב",
+      "login": "daniel",
+      "first": "דניאל"
+    },
+    "or": {
+      "name": "יעל ברק",
+      "first": "יעל",
+      "login": "yael"
+    },
+    "dana": {
+      "name": "רוני",
+      "login": "roni"
+    },
+    "yossi": {
+      "name": "איתי",
+      "login": "itai"
+    },
+    "michal": {
+      "name": "נועם לוי",
+      "first": "נועם",
+      "login": "noam"
+    },
+    "shiran": {
+      "name": "הילה",
+      "login": "hila"
+    },
+    "mark": {
+      "name": "עידו כץ",
+      "first": "עידו"
+    },
+    "nona": {
+      "name": "מיכל"
+    },
+    "tohar": {
+      "name": "שירה"
+    },
+    "kobi": {
+      "name": "אבי"
+    }
+  },
+  "hide_screens": [
+    "finplan",
+    "demand",
+    "import",
+    "roadmap",
+    "onboard",
+    "projects",
+    "y2dash",
+    "y2props",
+    "y2clients",
+    "feas"
+  ],
+  "replace": {
+    "Myside2021@gmail.com": "office@example.com",
+    "055-9729374": "03-0000000"
+  },
+  "supabase": {
+    "url": "https://exampleref000000000.supabase.co",
+    "publishable_key": "sb_publishable_EXAMPLE_NOT_REAL"
+  }
+}

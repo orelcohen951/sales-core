@@ -5,3 +5,5 @@
 supabase/.temp/
 node_modules/
 __pycache__/
+build/
+web/dist/
