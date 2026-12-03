@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, rmSync, sy
 import { execFileSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SLOTS, BRAND_STRINGS, LOGO_RE, validate } from './slots.mjs';
+import { SLOTS, BRAND_STRINGS, LOGO_RE, LEAK_RE, businessDefaults, validate } from './slots.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const [cfgPath, ...flags] = process.argv.slice(2);
@@ -20,6 +20,9 @@ const cfg = JSON.parse(readFileSync(cfgPath, 'utf8'));
 const errs = validate(cfg);
 if (errs.length) { console.error('✗ config:\n  - ' + errs.join('\n  - ')); process.exit(1); }
 const live = flags.includes('--live');
+const D = businessDefaults(cfg);
+const missing = ['domain', 'email', 'phone'].filter(k => !cfg.brand[k]).concat(['app', 'vsl'].filter(k => !cfg.links?.[k]).map(k => 'links.' + k));
+if (missing.length) console.warn(`! using placeholders for: ${missing.join(', ')} (set them in ${cfgPath})`);
 const out = join(ROOT, 'build', cfg.slug);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -43,7 +46,7 @@ function renamePeople(text, file) {
 function rebrand(text) {
   let n = 0;
   for (const [from, key] of BRAND_STRINGS) {
-    const to = key(cfg.brand);
+    const to = key(cfg.brand, D);
     text = text.split(from).join(to); n += (text.split(to).length - 1);
   }
   if (cfg.brand.logo_data_url) text = text.replace(LOGO_RE, cfg.brand.logo_data_url);
@@ -79,6 +82,11 @@ if (cfg.brand.colors) {
   prev = prev.replace('</style>', `:root{${vars}}\n</style>`);
 }
 writeFileSync(join(out, 'preview.html'), prev);
+const leaks = [];
+function checkLeaks(text, where) {
+  for (const m of text.matchAll(LEAK_RE)) leaks.push(`${where}: …${text.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ')}…`);
+}
+checkLeaks(prev, 'preview.html');
 console.log(`✓ preview: build/${cfg.slug}/preview.html (${renamed} name replacements)`);
 
 // ---------------------------------------------------------------- live build (same pipeline as the original)
@@ -98,7 +106,15 @@ if (live) {
     if (f === 'demo-source.html') t = hideScreens(t);
     total += n;
     writeFileSync(p, t);
+    checkLeaks(t, 'web/live/' + f);
   }
   execFileSync('node', ['live/build-live.mjs'], { cwd: wdir, stdio: ['ignore', 'inherit', 'inherit'] });
+  checkLeaks(readFileSync(join(wdir, 'site', 'index.html'), 'utf8'), 'web/site/index.html');
   console.log(`✓ live site: build/${cfg.slug}/web/site/index.html (${total} name replacements)`);
 }
+
+if (leaks.length) {
+  console.error(`✗ original branding left in the build (${leaks.length}):\n  ` + leaks.slice(0, 20).join('\n  '));
+  process.exit(1);
+}
+console.log('✓ no original branding left in the build');
